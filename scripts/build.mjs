@@ -163,6 +163,7 @@ function renderPage(raw, page, loc) {
   html = injectHero1112(html, page, loc);
   html = deferGtag(html);
   html = injectClarity(html);
+  html = deferCfBeacon(html);
   return html;
 }
 
@@ -170,6 +171,17 @@ function renderPage(raw, page, loc) {
 // No consent banner on this site -> cookieless forever (Consent API v2 denied).
 // clarity.ms/tag is injected on idle after load or on the first scroll/tap/key.
 // Placeholder __ID__ = not injected; set the project id to switch it on.
+// 29.11 PSI: Cloudflare Web Analytics. Auto-injection is switched off by
+// `Cache-Control: no-transform` in public/_headers (CF injected the beacon high in
+// the page and PageSpeed counted it before the first paint); the same beacon/token
+// loads here after load + idle or on the first interaction, so CF visit stats keep coming.
+function deferCfBeacon(html) {
+  if (html.includes("cloudflareinsights")) return html;
+  const loader = `<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"50ef65bcc20c4bb29523b1774f5ae308","spa":false}');document.body.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else addEventListener('load',t,{once:true});})();</script>`;
+  const i = html.lastIndexOf("</body>");
+  return i < 0 ? html : html.slice(0, i) + loader + "\n" + html.slice(i);
+}
+
 function injectClarity(html) {
   const CLARITY_ID = "zk4pzc5ap8"; // inside the function: renderPage runs at top level before module-level consts
   if (!/^[a-z0-9]{8,12}$/.test(CLARITY_ID) || html.includes("clarity.ms/tag/")) return html;
