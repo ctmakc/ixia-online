@@ -83,8 +83,8 @@ const enOnlyPages = new Set([
 const localesFor = (page) => enOnlyPages.has(page) ? [LOCALES[0]] : LOCALES;
 
 // Font preloads + og defaults injected into every <head>
-const headInject = `  <link rel="preload" href="/assets/fonts/bricolage-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
+// 29.11 PSI: Bricolage (77 KB, headings) is no longer preloaded: the preload took bandwidth from the first-screen photo (LCP); headings swap from the metric-matched fallback
+const headInject = `  <link rel="preload" href="/assets/fonts/archivo-normal.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="theme-color" content="#e8ebef">
   <meta property="og:image" content="${siteUrl}/assets/og.png">
   <meta property="og:image:width" content="1200">
@@ -229,7 +229,7 @@ function injectHero1112(html, page, loc) {
   const key = heroKey(page);
   const alt = (heroAltMap()[key][loc.code] || heroAltMap()[key].en).replace(/"/g, "&quot;");
   const A = "/assets/hero-1112/";
-  const img = `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high" decoding="async">`;
+  const img = `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high">`;
   let fig;
   if (/<section class="hero">\s*<div class="shell hero-grid">/.test(html)) {
     fig = `<figure class="ix-hero-art ix-hero-art--home"><picture>${img}</picture></figure>`;
