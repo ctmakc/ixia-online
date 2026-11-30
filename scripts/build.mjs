@@ -175,9 +175,10 @@ function renderPage(raw, page, loc) {
 // `Cache-Control: no-transform` in public/_headers (CF injected the beacon high in
 // the page and PageSpeed counted it before the first paint); the same beacon/token
 // loads here after load + idle or on the first interaction, so CF visit stats keep coming.
+// "version" in the config makes the beacon post to same-origin /cdn-cgi/rum (without it: cloudflareinsights.com, CORS error).
 function deferCfBeacon(html) {
   if (html.includes("cloudflareinsights")) return html;
-  const loader = `<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token":"50ef65bcc20c4bb29523b1774f5ae308","spa":false}');document.body.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else addEventListener('load',t,{once:true});})();</script>`;
+  const loader = `<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"version":"2024.11.0","token":"50ef65bcc20c4bb29523b1774f5ae308","r":1,"spa":2}');document.body.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else addEventListener('load',t,{once:true});})();</script>`;
   const i = html.lastIndexOf("</body>");
   return i < 0 ? html : html.slice(0, i) + loader + "\n" + html.slice(i);
 }
