@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -124,6 +125,7 @@ copyDir("public", dist);
 write404();
 writeRobots();
 writeSitemap();
+finishAssets();
 
 console.log(`Built IXIA Online (en/fr/ru) into ${dist}`);
 
@@ -137,11 +139,19 @@ function withByline(html, loc, page = "") {
   // comparison pages are long reads by the same team; their markup names no author, the site does
   if (!isArticle && !String(page).startsWith("compare/")) return html;
   const name = (html.match(/"author":\s*\{[^}]*"name":\s*"([^"]+)"/) || [])[1] || "IXIA Online";
-  const i = html.indexOf("</h1>");
-  if (i < 0) return html;
+  if (html.indexOf("</h1>") < 0) return html;
   const lang = (loc && (loc.lang || loc.code || loc.dir)) || "en";
   const word = BYLINE_WORD[String(lang).slice(0, 2)] || BYLINE_WORD.en;
-  const line = `<p class="byline" style="font-size:0.875rem; color:var(--text-muted); margin-top:8px;">${word} <span class="author">${name}</span></p>`;
+  // own100 05.12 (2nd wave): visible update date = last git change of the page source (same as sitemap lastmod)
+  const iso = pageLastmod(page);
+  const day = String(iso).slice(0, 10);
+  const UPD = { en: "Updated", fr: "Mis à jour le", ru: "Обновлено" };
+  const fmt = new Date(day + "T12:00:00Z").toLocaleDateString({ en: "en-CA", fr: "fr-CA", ru: "ru-RU" }[String(lang).slice(0, 2)] || "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const when = `${UPD[String(lang).slice(0, 2)] || UPD.en} <time datetime="${day}">${fmt}</time>`;
+  const line = `<p class="byline" style="font-size:0.875rem; color:var(--text-muted); margin-top:8px;">${word} <span class="author">${name}</span> · ${when}</p>`;
+  if (isArticle && !/"dateModified"/.test(html))
+    html = html.replace(/("datePublished":\s*"[^"]+")/, `$1, "dateModified": "${iso}"`);
+  const i = html.indexOf("</h1>");
   return html.slice(0, i + 5) + line + html.slice(i + 5);
 }
 
@@ -168,10 +178,11 @@ function renderPage(raw, page, loc) {
     html = html.replace("</head>", headInjectFor(html) + "</head>");
   html = html.replace(/\s*<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>/g, "");
 
-  const alts = localesFor(page).map(l =>
+  // own100 05.12 (2nd wave): EN-only pages get no hreflang (it would list the page itself only).
+  const alts = (localesFor(page).length < 2 ? "" : localesFor(page).map(l =>
     `  <link rel="alternate" hreflang="${l.code}" href="${localeUrl(l, page)}">`
   ).join("\n") +
-    `\n  <link rel="alternate" hreflang="x-default" href="${localeUrl(LOCALES[0], page)}">\n` +
+    `\n  <link rel="alternate" hreflang="x-default" href="${localeUrl(LOCALES[0], page)}">\n`) +
     `  <meta property="og:locale" content="${loc.ogLocale}">\n`;
   html = html.replace("</head>", alts + "</head>");
 
@@ -396,7 +407,9 @@ function injectLangSwitch(html, page, loc) {
     ? (page.startsWith("blog/") ? "blog" : "") : page;
   const items = LOCALES.map(l => {
     const cur = l.code === loc.code ? ' aria-current="true"' : "";
-    return `<a href="${localePath(l, swPage(l))}" hreflang="${l.code}"${cur}>${l.code.toUpperCase()}</a>`;
+    // EN-only pages: FR/RU links lead to a section index, not a translation, so no hreflang on them (own100 05.12, 2nd wave)
+    const hl = enOnlyPages.has(page) ? ` lang="${l.code}"` : ` hreflang="${l.code}"`;
+    return `<a href="${localePath(l, swPage(l))}"${hl}${cur}>${l.code.toUpperCase()}</a>`;
   }).join("");
   const sw = `<div class="lang-switch" role="group" aria-label="Language / Langue / Язык">${items}</div>`;
   const A = APP_LABELS[loc.code] || APP_LABELS.en;
@@ -488,13 +501,13 @@ function writeSitemap() {
     if (page === "thank-you") continue; // noindex page, keep it out of the sitemap
     const lastmod = pageLastmod(page);
     for (const loc of localesFor(page)) {
-      const alts = localesFor(page).map(l =>
+      const alts = localesFor(page).length < 2 ? "" : localesFor(page).map(l =>
         `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${localeUrl(l, page)}"/>`
       ).join("\n") +
         `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl(LOCALES[0], page)}"/>`;
       entries.push(
         `  <url>\n    <loc>${localeUrl(loc, page)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
-        `    <changefreq>weekly</changefreq>\n    <priority>${priorityOf(page)}</priority>\n${alts}\n  </url>`
+        `    <changefreq>weekly</changefreq>\n    <priority>${priorityOf(page)}</priority>\n${alts ? alts + "\n" : ""}  </url>`
       );
     }
   }
@@ -519,4 +532,38 @@ function copyDir(from, to) {
       fs.copyFileSync(srcPath, dstPath);
     }
   }
+}
+
+// ── OWN100 05.12 (2nd wave) ──────────────────────────────────────────────
+// Own JS/CSS are minified (esbuild if found, else terser for JS) and referenced with ?v=<hash>,
+// so /_headers can cache them for a year; lead forms declare method="post" (site.js sends them
+// by fetch, a GET fallback would build crawlable ?_honey=… URLs); home pages carry WebSite markup.
+function finishAssets() {
+  const esb = [process.env.ESBUILD_BIN, "/fast/projects/ai-kids-academy/node_modules/.bin/esbuild"].find((p) => p && fs.existsSync(p));
+  const own = ["assets/site.js", "assets/site.css", "assets/hero-1112/sticky.js", "assets/hero-1112/hero.css"];
+  const ver = {};
+  for (const rel of own) {
+    const abs = path.join(dist, rel);
+    if (!fs.existsSync(abs)) continue;
+    try {
+      if (esb) execFileSync(esb, [abs, "--minify", `--outfile=${abs}`, "--allow-overwrite", "--log-level=error", ...(rel.endsWith(".css") ? ["--loader:.css=css"] : [])]);
+      else if (rel.endsWith(".js")) execFileSync("terser", [abs, "-c", "-m", "-o", abs]);
+    } catch (e) { console.warn(`minify skipped for ${rel}: ${e.message}`); }
+    ver["/" + rel] = crypto.createHash("md5").update(fs.readFileSync(abs)).digest("hex").slice(0, 8);
+  }
+  const website = (loc) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: "IXIA Online", url: localeUrl(loc, ""), inLanguage: loc.ogLocale ? loc.ogLocale.replace("_", "-") : "en-CA" })}</script>`;
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== "assets") walk(abs); continue; }
+      if (!e.name.endsWith(".html")) continue;
+      let html = fs.readFileSync(abs, "utf8");
+      for (const [url, v] of Object.entries(ver)) html = html.split(`"${url}"`).join(`"${url}?v=${v}"`);
+      html = html.replace(/<form data-mail-form>/g, '<form data-mail-form method="post">');
+      const loc = LOCALES.find((l) => path.join(dist, l.dir, "index.html") === abs);
+      if (loc && !/"@type":\s*"WebSite"/.test(html)) html = html.replace("</head>", website(loc) + "\n</head>");
+      fs.writeFileSync(abs, html);
+    }
+  };
+  walk(dist);
 }
