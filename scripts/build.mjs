@@ -193,7 +193,23 @@ function renderPage(raw, page, loc) {
   html = deferGtag(html);
   html = injectClarity(html);
   html = deferCfBeacon(html);
+  html = nameReadLinks(html);
   return html;
+}
+
+// all100 05.12: listing buttons «Read →» / «Lire →» / «Читать →» (and «Read comparison →») all had the same text
+// for different articles. The card title (the heading right above the button) is added as text hidden from the eye,
+// so screen readers and crawlers get "Read: <title>" while the button looks the same.
+function nameReadLinks(html) {
+  const re = /(<a\b[^>]*>)((?:Read|Lire|Читать)(?: comparison| la comparaison| сравнение)?)(\s*(?:&rarr;|→)<\/a>)/g;
+  return html.replace(re, (m, open, word, tail, at) => {
+    const before = html.slice(Math.max(0, at - 4000), at);
+    const hs = [...before.matchAll(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/g)];
+    if (!hs.length) return m;
+    const title = hs[hs.length - 1][1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().replace(/[.:]$/, "");
+    if (!title) return m;
+    return `${open}${word}<span class="sr-only">: ${title}</span>${tail}`;
+  });
 }
 
 // ── CLARITY 1127: Microsoft Clarity next to GA4 in <head> ───────────────
@@ -207,7 +223,7 @@ function renderPage(raw, page, loc) {
 // "version" in the config makes the beacon post to same-origin /cdn-cgi/rum (without it: cloudflareinsights.com, CORS error).
 function deferCfBeacon(html) {
   if (html.includes("cloudflareinsights")) return html;
-  const loader = `<script>(function(){var d=false;function l(){if(d)return;d=true;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"version":"2024.11.0","token":"50ef65bcc20c4bb29523b1774f5ae308","r":1,"spa":2}');document.body.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else addEventListener('load',t,{once:true});})();</script>`;
+  const loader = `<script>(function(){var d=false;function l(){if(d)return;d=true;if(document.querySelector('script[data-cf-beacon]'))return;var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"version":"2024.11.0","token":"50ef65bcc20c4bb29523b1774f5ae308","r":1,"spa":2}');document.body.appendChild(s);}['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,l,{once:true,passive:true});});function t(){setTimeout(l,2500);}if(document.readyState==='complete')t();else addEventListener('load',t,{once:true});})();</script>`;
   const i = html.lastIndexOf("</body>");
   return i < 0 ? html : html.slice(0, i) + loader + "\n" + html.slice(i);
 }
@@ -413,11 +429,11 @@ function injectLangSwitch(html, page, loc) {
   }).join("");
   const sw = `<div class="lang-switch" role="group" aria-label="Language / Langue / Язык">${items}</div>`;
   const A = APP_LABELS[loc.code] || APP_LABELS.en;
-  const login = `<a class="nav-login" href="${APP_URL}/login">${A.login}</a>`;
+  const login = `<a class="nav-login" href="${APP_URL}/login" rel="nofollow">${A.login}</a>`;
   // Articles with their own written enquiry CTA keep the existing contact and login links.
   const signup = html.includes('class="ix-post-cover"')
     ? ""
-    : `<a class="nav-trial" href="${APP_URL}/signup">${A.trial}</a>`;
+    : `<a class="nav-trial" href="${APP_URL}/signup" rel="nofollow">${A.trial}</a>`;
   const appLinks = login + signup;
   return html.replace(/<\/nav>/i, appLinks + sw + "</nav>");
 }
@@ -505,15 +521,21 @@ function writeSitemap() {
         `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${localeUrl(l, page)}"/>`
       ).join("\n") +
         `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${localeUrl(LOCALES[0], page)}"/>`;
+      // all100 05.12: the page's own pictures (hero art, article cover) go into the sitemap as image:image
+      const built = path.join(dist, loc.dir, page, "index.html");
+      const imgs = fs.existsSync(built)
+        ? [...new Set([...fs.readFileSync(built, "utf8").matchAll(/<img\b[^>]*\bsrc="(\/assets\/[^"?]+\.(?:webp|jpe?g|png|avif))"/gi)].map((m) => m[1]))]
+        : [];
+      const imgXml = imgs.map((u) => `    <image:image><image:loc>${siteUrl}${u}</image:loc></image:image>\n`).join("");
       entries.push(
         `  <url>\n    <loc>${localeUrl(loc, page)}</loc>\n    <lastmod>${lastmod}</lastmod>\n` +
-        `    <changefreq>weekly</changefreq>\n    <priority>${priorityOf(page)}</priority>\n${alts ? alts + "\n" : ""}  </url>`
+        `    <changefreq>weekly</changefreq>\n    <priority>${priorityOf(page)}</priority>\n${alts ? alts + "\n" : ""}${imgXml}  </url>`
       );
     }
   }
   const sitemap =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
-    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     entries.join("\n") + `\n</urlset>\n`;
   fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
 }
