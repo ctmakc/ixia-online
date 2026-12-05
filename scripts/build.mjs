@@ -113,7 +113,7 @@ for (const page of htmlPages) {
   if (!fs.existsSync(src)) continue;
   const raw = fs.readFileSync(src, "utf8");
   for (const loc of localesFor(page)) {
-    const out = renderPage(raw, page, loc);
+    const out = withByline(renderPage(raw, page, loc), loc, page);
     const dstDir = path.join(dist, loc.dir, page);
     fs.mkdirSync(dstDir, { recursive: true });
     fs.writeFileSync(path.join(dstDir, "index.html"), out);
@@ -126,6 +126,23 @@ writeRobots();
 writeSitemap();
 
 console.log(`Built IXIA Online (en/fr/ru) into ${dist}`);
+
+// own100 05.12: an article names its author in the JSON-LD (Organization "IXIA Online"); the page now shows
+// the same author under the H1, in the page language. Pages without Article/BlogPosting/NewsArticle are untouched.
+function withByline(html, loc, page = "") {
+  if (!String(page).includes("/")) return html; // section listings (/news/, /blog/) are not articles
+  const BYLINE_WORD = { en: "By", fr: "Par", ru: "Автор:" };
+  if (/class="byline"/.test(html)) return html;
+  if (!/"@type":\s*"(BlogPosting|Article|NewsArticle)"/.test(html)) return html;
+  const name = (html.match(/"author":\s*\{[^}]*"name":\s*"([^"]+)"/) || [])[1];
+  if (!name) return html;
+  const i = html.indexOf("</h1>");
+  if (i < 0) return html;
+  const lang = (loc && (loc.lang || loc.code || loc.dir)) || "en";
+  const word = BYLINE_WORD[String(lang).slice(0, 2)] || BYLINE_WORD.en;
+  const line = `<p class="byline" style="font-size:0.875rem; color:var(--text-muted); margin-top:8px;">${word} <span class="author">${name}</span></p>`;
+  return html.slice(0, i + 5) + line + html.slice(i + 5);
+}
 
 // ── RENDER ────────────────────────────────────────────────
 function pagePath(page) { return page ? `/${page}/` : "/"; }
