@@ -133,9 +133,10 @@ function withByline(html, loc, page = "") {
   if (!String(page).includes("/")) return html; // section listings (/news/, /blog/) are not articles
   const BYLINE_WORD = { en: "By", fr: "Par", ru: "Автор:" };
   if (/class="byline"/.test(html)) return html;
-  if (!/"@type":\s*"(BlogPosting|Article|NewsArticle)"/.test(html)) return html;
-  const name = (html.match(/"author":\s*\{[^}]*"name":\s*"([^"]+)"/) || [])[1];
-  if (!name) return html;
+  const isArticle = /"@type":\s*"(BlogPosting|Article|NewsArticle)"/.test(html);
+  // comparison pages are long reads by the same team; their markup names no author, the site does
+  if (!isArticle && !String(page).startsWith("compare/")) return html;
+  const name = (html.match(/"author":\s*\{[^}]*"name":\s*"([^"]+)"/) || [])[1] || "IXIA Online";
   const i = html.indexOf("</h1>");
   if (i < 0) return html;
   const lang = (loc && (loc.lang || loc.code || loc.dir)) || "en";
