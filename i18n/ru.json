@@ -1224,5 +1224,18 @@
   "Cloudflare hosts this site and receives the form. Resend delivers it as an email to our team inbox. Google Analytics counts that a form was started and sent. The site runs no advertising pixels or session recording, and we do not sell inquiry data.": "Сайт размещен на Cloudflare, он же принимает форму. Resend доставляет ее письмом в почту нашей команды. Google Analytics считает, что форму начали заполнять и отправили. Рекламных пикселей и записи сессий на сайте нет, данные обращений мы не продаем.",
   "Prefer plain email? Write to m@mmix.ua. The same address takes requests to see, correct or delete what you sent us, and we reply to those within 30 days.": "Удобнее обычное письмо? Пишите на m@mmix.ua. На этот же адрес принимаем просьбы показать, исправить или удалить присланные данные, отвечаем на них в течение 30 дней.",
   "Minimal data, practical use.": "Минимум данных, практичное использование.",
-  "in your intake, from website to sales.": "в приёме обращений: от сайта до продаж."
+  "in your intake, from website to sales.": "в приёме обращений: от сайта до продаж.",
+  "We use no advertising pixels on this site.": "На сайте нет рекламных пикселей.",
+  "Cloudflare Web Analytics counts visits without cookies.": "Cloudflare Web Analytics считает посещения без cookie.",
+  "Microsoft Clarity records how visitors scroll and click, so we can see where a page is hard to use. It runs without cookies and starts after the page has loaded.": "Microsoft Clarity записывает, как посетители прокручивают страницу и куда нажимают, чтобы мы видели, где страницей неудобно пользоваться. Он работает без cookie и включается после загрузки страницы.",
+  "Updated 5 December 2026.": "Обновлено 5 декабря 2026 года.",
+  "The site runs no advertising pixels, and we do not sell inquiry data. Microsoft Clarity records clicks and scrolls without cookies.": "Рекламных пикселей на сайте нет, данные обращений мы не продаем. Microsoft Clarity записывает нажатия и прокрутку без cookie.",
+  "The four groups below differ in who enquires, what they ask first and what slows the reply.": "Четыре группы ниже различаются тем, кто обращается, что спрашивают первым и что задерживает ответ.",
+  "More news": "Другие новости",
+  "Contact details you choose to send. The contact form needs your company name, a short description of the problem and a reply email; the website, lead numbers, phone or WhatsApp and how you found us are optional.": "Контакты, которые вы решили отправить. В форме обязательны название компании, короткое описание проблемы и почта для ответа. Сайт, число заявок, телефон или WhatsApp и откуда вы о нас узнали можно не указывать.",
+  "Google Analytics 4 sets its own first-party cookies (_ga) to tell new visits from repeat ones. It loads after your first scroll, tap or key press, or two seconds after the page has loaded.": "Google Analytics 4 ставит свои cookie (_ga), чтобы отличать новый визит от повторного. Он загружается после первой прокрутки, касания или нажатия клавиши либо через две секунды после загрузки страницы.",
+  "Microsoft Clarity runs with its consent settings set to denied, so it stores no cookies. It loads on your first action or when the browser is idle.": "Microsoft Clarity работает с согласием в положении «отказано», поэтому не ставит cookie. Он загружается при первом действии или когда браузер свободен.",
+  "Cloudflare Web Analytics sets no cookies.": "Cloudflare Web Analytics не ставит cookie.",
+  "The site itself stores nothing in your browser: the language you choose is part of the page address (/fr/, /ru/).": "Сам сайт ничего не хранит в браузере: выбранный язык входит в адрес страницы (/fr/, /ru/).",
+  "Cookies and when trackers load": "Cookie и когда загружаются счетчики"
 }

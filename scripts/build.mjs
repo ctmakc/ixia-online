@@ -194,6 +194,8 @@ function renderPage(raw, page, loc) {
   html = injectClarity(html);
   html = deferCfBeacon(html);
   html = nameReadLinks(html);
+  html = localiseBreadcrumbs(html, loc);
+  html = moreNews(html, page);
   return html;
 }
 
@@ -210,6 +212,37 @@ function nameReadLinks(html) {
     if (!title) return m;
     return `${open}${word}<span class="sr-only">: ${title}</span>${tail}`;
   });
+}
+
+// all100 05.12: FR/RU BreadcrumbList items pointed at the EN pages; they now point at the same-language page
+// (EN-only pages keep their EN address).
+function localiseBreadcrumbs(html, loc) {
+  if (!loc.dir) return html;
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, body, c) => {
+    if (!body.includes("BreadcrumbList")) return m;
+    const nb = body.replace(/("item":\s*")https:\/\/ixia\.online(\/[^"]*)"/g, (mm, k, p) => {
+      const page = p.replace(/^\/|\/$/g, "");
+      if (!htmlPages.includes(page) || enOnlyPages.has(page)) return mm;
+      return `${k}${localeUrl(loc, page)}"`;
+    });
+    return a + nb + c;
+  });
+}
+
+// all100 05.12: news articles were linked only from /news/; each one now lists the other news at the end.
+function moreNews(html, page) {
+  if (!String(page).startsWith("news/") || html.indexOf("</main>") < 0) return html;
+  const items = htmlPages.filter((p) => p.startsWith("news/") && p !== page).map((p) => {
+    const src = path.join(root, p, "index.html");
+    if (!fs.existsSync(src)) return "";
+    const h1 = (fs.readFileSync(src, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
+    const t = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    return t ? `<li><a href="/${p}/">${t}</a></li>` : "";
+  }).join("");
+  if (!items) return html;
+  const block = `<section><div class="shell" style="max-width:780px"><h2 style="margin:2.3rem 0 .8rem">More news</h2><ul class="list">${items}</ul></div></section>`;
+  const i = html.lastIndexOf("</main>");
+  return html.slice(0, i) + block + html.slice(i);
 }
 
 // ── CLARITY 1127: Microsoft Clarity next to GA4 in <head> ───────────────
