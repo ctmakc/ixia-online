@@ -353,13 +353,12 @@ function labelize(key) {
     return;
   }
   const io = new IntersectionObserver(entries => {
+    let k = 0;
     entries.forEach(en => {
       if (en.isIntersecting) {
-        // stagger reveal among fade-up siblings sharing a parent
-        const sibs = Array.from(en.target.parentElement?.children || [])
-          .filter(c => c.classList.contains('fade-up'));
-        const i = Math.max(0, sibs.indexOf(en.target));
-        en.target.style.transitionDelay = (i * 90) + 'ms';
+        // stagger only among cards that come into view together (polish 06.12: on a phone the
+        // 7th stacked card used to wait 540 ms after it was already on screen)
+        en.target.style.transitionDelay = (k++ * 90) + 'ms';
         en.target.classList.add('visible');
         io.unobserve(en.target);
       }
