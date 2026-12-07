@@ -238,5 +238,95 @@
       "title": "Как исправить цепочку приёма обращений за две недели",
       "description": "Большинство проблем приёма обращений можно устранить за несколько дней. Без новой CRM, без редизайна сайта, без долгих контрактов."
     }
+  },
+  "compare/ai-intake-vs-diy-automation": {
+    "fr": {
+      "title": "Admission IA vs automatisation maison (Zapier, Make, n8n)",
+      "description": "Système d'admission par IA sur mesure face à un assemblage Zapier, Make ou n8n relié à ChatGPT : maintenance, pannes et relance absente."
+    },
+    "ru": {
+      "title": "ИИ-приём или самоделка на Zapier, Make, n8n",
+      "description": "Сравниваем систему приёма обращений на базе ИИ под ключ со связкой Zapier, Make или n8n и ChatGPT: обслуживание, поломки и дожим."
+    }
+  },
+  "compare/ai-intake-vs-answering-service": {
+    "fr": {
+      "title": "Admission IA vs permanence téléphonique | IXIA Online",
+      "description": "Admission par IA ou permanence téléphonique : qualification, acheminement et capture numérique hors horaires face aux scripts d'appel génériques."
+    },
+    "ru": {
+      "title": "ИИ-приём или служба ответа на звонки | IXIA Online",
+      "description": "Система приёма обращений на базе ИИ и служба ответа на звонки: квалификация, маршрутизация и обращения в нерабочее время против общих сценариев."
+    }
+  },
+  "blog/ai-receptionist-for-law-firms-canada": {
+    "fr": {
+      "title": "Réceptionniste IA pour cabinets d'avocats au Canada (2026)",
+      "description": "Ce qu'un réceptionniste IA de cabinet d'avocats canadien doit traiter ou faire remonter, et ce qu'imposent le LSO, la PIPEDA et le projet de loi C-36."
+    },
+    "ru": {
+      "title": "ИИ-администратор для юридических фирм Канады (2026)",
+      "description": "На что ИИ-администратор юридической фирмы в Канаде отвечает сам, что передаёт человеку и как LSO, PIPEDA и Bill C-36 влияют на настройку."
+    }
+  },
+  "news": {
+    "fr": {
+      "title": "Actualités : appels IA et admission | IXIA Online",
+      "description": "Actualités sourcées sur les assistants d'appel IA, les appels manqués et la réponse aux prospects, avec la solution concrète pour chaque changement."
+    },
+    "ru": {
+      "title": "Новости об ИИ-звонках и приёме обращений | IXIA Online",
+      "description": "Новости с источниками об ИИ-помощниках для звонков, пропущенных звонках и ответе на лиды в сервисных компаниях, с решением под каждое изменение."
+    }
+  },
+  "blog/answering-service-vs-missed-call-text-back": {
+    "fr": {
+      "title": "Permanence téléphonique ou texto après appel manqué",
+      "description": "Comparez une permanence téléphonique et un texto après appel manqué sur le même appel du soir. Voyez ce que reçoit votre coordinateur le lendemain matin."
+    },
+    "ru": {
+      "title": "Дежурный оператор или СМС на пропущенный звонок",
+      "description": "Сравните службу дежурных операторов и СМС на пропущенный звонок на одном вечернем заказе. Проверьте, что координатор получит наутро."
+    }
+  },
+  "news/microsoft-contact-center-intelligence-handover": {
+    "fr": {
+      "title": "Contact Center Intelligence : vérifier la transmission",
+      "description": "La version de novembre de Microsoft ajoute le transfert IA aux centres de contact existants. Testez ce que reçoit le poste suivant avant d'acheter."
+    },
+    "ru": {
+      "title": "Microsoft Contact Center Intelligence: проверка передачи",
+      "description": "Ноябрьский выпуск Microsoft добавляет передачу от ИИ в действующие контакт-центры. До покупки проверьте, что дойдёт до принимающего сотрудника."
+    }
+  },
+  "news/google-gemini-call-for-me-ai-calls-businesses": {
+    "fr": {
+      "title": "Google Gemini appelle les entreprises : quoi corriger",
+      "description": "Gemini « Call for Me » appelle les entreprises sur les horaires, les prix et les réservations. Ce qu'il fait, son arrivée au Canada et comment s'y préparer."
+    },
+    "ru": {
+      "title": "Google Gemini звонит в компании: что исправить первым",
+      "description": "Google Gemini «Call for Me» звонит в компании и спрашивает о часах работы, ценах и записи. Что умеет функция, когда она будет в Канаде и как подготовиться."
+    }
+  },
+  "news/immigration-levels-plan-2027-2029-consultant-intake": {
+    "fr": {
+      "title": "Plan des niveaux 2027–2029 : que doivent faire les RCIC",
+      "description": "Le plan 2027–2029 d'IRCC garde la RP à 380 000, plus une mesure pour jusqu'à 200 000 personnes au Canada. Ce qui change pour l'accueil des RCIC."
+    },
+    "ru": {
+      "title": "План уровней иммиграции 2027–2029: что делать RCIC",
+      "description": "План IRCC на 2027–2029 годы сохраняет 380 000 мест для ПМЖ и вводит отдельную меру: до 200 000 человек в Канаде. Что меняется в приёме обращений RCIC."
+    }
+  },
+  "news/ai-chatbot-disclosure-canada-privacy-commissioner": {
+    "fr": {
+      "title": "Divulgation des chatbots IA au Canada : avis du CPVP",
+      "description": "Le 23 octobre 2026, le CPVP a dit que les gens doivent savoir quand un chatbot IA recueille leurs données. Ce que cela change pour l'accueil IA."
+    },
+    "ru": {
+      "title": "Уведомление об ИИ-чат-боте в Канаде: позиция OPC",
+      "description": "23 октября 2026 года Уполномоченный по защите частной жизни Канады заявил: люди должны знать, когда ИИ-чат-бот собирает их данные. Что это значит."
+    }
   }
 }

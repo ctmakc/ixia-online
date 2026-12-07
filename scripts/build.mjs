@@ -28,7 +28,32 @@ const buildRe = (d) =>
     Object.keys(d).sort((a, b) => b.length - a.length).map(escapeRe).join("|"),
     "g"
   );
+// tail 07.12: a key that starts/ends with a letter or digit counts only as a whole word, so short keys
+// ("no", "The", "Work") do not fire inside other words ("know", "Theory", "Workflow"). Checked in the
+// replacer: lookbehinds inside the 1900-key alternation make the regex scan ~100x slower.
+const WORD = /[\p{L}\p{N}]/u;
+const wholeWord = (str, off, m) =>
+  !(WORD.test(m[0]) && off > 0 && WORD.test(str[off - 1])) &&
+  !(WORD.test(m[m.length - 1]) && off + m.length < str.length && WORD.test(str[off + m.length]));
 const transRe = { fr: buildRe(dict.fr), ru: buildRe(dict.ru) };
+// tail 07.12: page-scoped entries (i18n/<lang>.pages.json, { "<page>": { "<EN>": "<translation>" } }) for
+// articles whose fragments are short or context-bound ("The", "no", "Work"): they apply on that page only,
+// in the same single pass as the shared dictionary (one merged regex per page).
+const pageDict = {
+  fr: JSON.parse(fs.readFileSync(path.join(root, "i18n/fr.pages.json"), "utf8")),
+  ru: JSON.parse(fs.readFileSync(path.join(root, "i18n/ru.pages.json"), "utf8")),
+};
+const pageTrans = new Map();
+function transFor(code, page) {
+  const own = pageDict[code]?.[page];
+  if (!own) return { d: dict[code], re: transRe[code] };
+  const id = `${code}:${page}`;
+  if (!pageTrans.has(id)) {
+    const d = { ...dict[code], ...own };
+    pageTrans.set(id, { d, re: buildRe(d) });
+  }
+  return pageTrans.get(id);
+}
 
 // Per-page FR/RU <title> + meta description where the dictionary translation of the
 // EN text is too long for search results (title 30-60, description 70-160 chars) or
@@ -70,17 +95,9 @@ const htmlPages = [
 
 // Pages published in English only (no FR/RU dictionary yet): built only at the EN path,
 // hreflang en + x-default only, left out of the FR/RU sitemap, and FR/RU pages link to them at the EN URL.
-const enOnlyPages = new Set([
-  "compare/ai-intake-vs-diy-automation",
-  "compare/ai-intake-vs-answering-service",
-  "blog/ai-receptionist-for-law-firms-canada",
-  "blog/answering-service-vs-missed-call-text-back",
-  "news/microsoft-contact-center-intelligence-handover",
-  "news",
-  "news/google-gemini-call-for-me-ai-calls-businesses",
-  "news/immigration-levels-plan-2027-2029-consultant-intake",
-  "news/ai-chatbot-disclosure-canada-privacy-commissioner",
-]);
+// tail 07.12: the nine pages that were here (compare ×2, blog ×2, news ×5) got FR/RU dictionary entries,
+// so every page now ships in three languages with a full hreflang set (muginai I18N_MISSING_HREFLANG).
+const enOnlyPages = new Set([]);
 const localesFor = (page) => enOnlyPages.has(page) ? [LOCALES[0]] : LOCALES;
 
 // Font preloads + og defaults injected into every <head>
@@ -163,7 +180,7 @@ function localePath(loc, page) { return `${loc.dir ? "/" + loc.dir : ""}${pagePa
 function renderPage(raw, page, loc) {
   let html = raw.replaceAll("https://www.ixia.online", siteUrl);
 
-  if (loc.dir) html = translate(html, loc.code);
+  if (loc.dir) html = translate(html, loc.code, page);
   if (loc.dir) html = localiseLinks(html, loc);
 
   html = html.replace(/<html[^>]*\blang="[^"]*"/i, `<html lang="${loc.code}"`);
@@ -195,7 +212,7 @@ function renderPage(raw, page, loc) {
   html = deferCfBeacon(html);
   html = nameReadLinks(html);
   html = localiseBreadcrumbs(html, loc);
-  html = moreNews(html, page);
+  html = moreNews(html, page, loc);
   return html;
 }
 
@@ -230,17 +247,19 @@ function localiseBreadcrumbs(html, loc) {
 }
 
 // all100 05.12: news articles were linked only from /news/; each one now lists the other news at the end.
-function moreNews(html, page) {
+// tail 07.12: FR/RU copies list the other news with translated titles at their FR/RU addresses.
+function moreNews(html, page, loc = LOCALES[0]) {
   if (!String(page).startsWith("news/") || html.indexOf("</main>") < 0) return html;
   const items = htmlPages.filter((p) => p.startsWith("news/") && p !== page).map((p) => {
     const src = path.join(root, p, "index.html");
     if (!fs.existsSync(src)) return "";
     const h1 = (fs.readFileSync(src, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
-    const t = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-    return t ? `<li><a href="/${p}/">${t}</a></li>` : "";
+    let t = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+    if (loc.dir && t) t = transFor(loc.code, p).d[t] || t;
+    return t ? `<li><a href="${localePath(loc, p)}">${t}</a></li>` : "";
   }).join("");
   if (!items) return html;
-  const block = `<section><div class="shell" style="max-width:780px"><h2 style="margin:2.3rem 0 .8rem">More news</h2><ul class="list">${items}</ul></div></section>`;
+  const block = `<section style="padding-top:0"><div class="shell" style="max-width:780px"><h2 style="margin:1.5rem 0 .8rem">${{ en: "More news", fr: "Autres actualités", ru: "Другие новости" }[loc.code] || "More news"}</h2><ul class="list">${items}</ul></div></section>`;
   const i = html.lastIndexOf("</main>");
   return html.slice(0, i) + block + html.slice(i);
 }
@@ -378,8 +397,8 @@ function injectAgencyCredit(html, loc) {
   return i < 0 ? html : html.slice(0, i) + block + html.slice(i);
 }
 
-function translate(html, code) {
-  const d = dict[code];
+function translate(html, code, page) {
+  const { d, re } = transFor(code, page);
   // protect <script>, <style>, comments with text sentinels
   // JSON-LD must match the visible (translated) text: translate its string
   // values that are exact dictionary keys (FAQPage questions/answers etc.)
@@ -393,7 +412,8 @@ function translate(html, code) {
         if (t && t !== k && !/<[a-z]/i.test(t)) return t;
         // FAQ answers with inline links are split into several text nodes in the
         // visible HTML; translate them piece by piece the same way
-        if (qa) return v.replace(transRe[code], (m) => {
+        if (qa) return v.replace(re, (m, off, str) => {
+          if (!wholeWord(str, off, m)) return m;
           const key = m.replace(/\s+/g, " ").trim();
           const tv = d[key];
           return (tv && tv !== key && !/<[a-z]/i.test(tv)) ? tv : m;
@@ -421,8 +441,11 @@ function translate(html, code) {
   protect(/<script[\s\S]*?<\/script>/gi);
   protect(/<style[\s\S]*?<\/style>/gi);
   protect(/<!--[\s\S]*?-->/g);
+  // tail 07.12: URLs and code-like attributes are never text ("blog" must not turn /blog/ into /блог/)
+  protect(/\s(?:href|src|srcset|action|rel|class|id|for|name|type|lang|hreflang|target|role|loading|decoding|fetchpriority|width|height|sizes|style)="[^"]*"/gi);
   // flexible-whitespace match; normalise the hit and look up the dict
-  html = html.replace(transRe[code], (m) => {
+  html = html.replace(re, (m, off, str) => {
+    if (!wholeWord(str, off, m)) return m;
     const key = m.replace(/\s+/g, " ").trim();
     const v = d[key];
     return (v && v !== key) ? v : m;
