@@ -86,6 +86,7 @@ const htmlPages = [
   "blog/how-to-fix-your-intake-chain-in-two-weeks",
   "blog/ai-receptionist-for-law-firms-canada",
   "blog/answering-service-vs-missed-call-text-back",
+  "news/amazon-connect-ai-case-assistance-prefill",
   "news/microsoft-contact-center-intelligence-handover",
   "news",
   "news/google-gemini-call-for-me-ai-calls-businesses",
@@ -97,7 +98,8 @@ const htmlPages = [
 // hreflang en + x-default only, left out of the FR/RU sitemap, and FR/RU pages link to them at the EN URL.
 // tail 07.12: the nine pages that were here (compare ×2, blog ×2, news ×5) got FR/RU dictionary entries,
 // so every page now ships in three languages with a full hreflang set (muginai I18N_MISSING_HREFLANG).
-const enOnlyPages = new Set([]);
+// news-weekly-1207: the 07.12 news ships in English first; FR/RU follow with their dictionary entries.
+const enOnlyPages = new Set(["news/amazon-connect-ai-case-assistance-prefill"]);
 const localesFor = (page) => enOnlyPages.has(page) ? [LOCALES[0]] : LOCALES;
 
 // Font preloads + og defaults injected into every <head>
@@ -256,7 +258,7 @@ function moreNews(html, page, loc = LOCALES[0]) {
     const h1 = (fs.readFileSync(src, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
     let t = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
     if (loc.dir && t) t = transFor(loc.code, p).d[t] || t;
-    return t ? `<li><a href="${localePath(loc, p)}">${t}</a></li>` : "";
+    return t ? `<li><a href="${localePath(enOnlyPages.has(p) ? LOCALES[0] : loc, p)}">${t}</a></li>` : "";
   }).join("");
   if (!items) return html;
   const block = `<section style="padding-top:0"><div class="shell" style="max-width:780px"><h2 style="margin:1.5rem 0 .8rem">${{ en: "More news", fr: "Autres actualités", ru: "Другие новости" }[loc.code] || "More news"}</h2><ul class="list">${items}</ul></div></section>`;
