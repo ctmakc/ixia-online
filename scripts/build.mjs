@@ -308,6 +308,7 @@ function deferGtag(html) {
 // Owner laws 03.11 / 10.11.2026: every hero shows a picture; on phones a request
 // button sits at the bottom from the second screen. Assets: public/assets/hero-1112.
 function heroAltMap() { return {
+  homevan:     { en: "Plumber in a navy work jacket by his open service van, answering a new customer enquiry on his phone in a suburban driveway", fr: "Plombier en veste de travail marine près de sa camionnette ouverte, qui répond au téléphone à une nouvelle demande de client dans une allée de banlieue", ru: "Сантехник в тёмно-синей рабочей куртке у открытого фургона отвечает по телефону на новую заявку клиента у дома в пригороде" },
   home:        { en: "Smartphone on a charging stand with chat bubbles rising from the screen", fr: "Smartphone sur son socle de charge, des bulles de discussion s’élèvent de l’écran", ru: "Смартфон на зарядной подставке, над экраном поднимаются пузыри сообщений" },
   workflow:    { en: "IXIA Online card: stop losing leads to slow intake, with replied, missed-call and recovered status chips", fr: "Carte IXIA Online : ne perdez plus de clients à cause d’un accueil lent, avec les statuts répondu, appel manqué et récupéré", ru: "Карточка IXIA Online: не теряйте заявки из-за медленного ответа, со статусами «ответили», «пропущенный звонок», «возвращено»" },
   law:         { en: "Closed client folders on an office desk by a bright window", fr: "Dossiers clients fermés sur un bureau près d’une fenêtre lumineuse", ru: "Закрытые папки клиентов на офисном столе у светлого окна" },
@@ -318,7 +319,8 @@ function heroAltMap() { return {
 }; }
 function heroKey(page) {
   const p = page || "";
-  if (["", "contact", "audit", "thank-you", "404"].includes(p)) return "home";
+  if (p === "") return "homevan"; // media-1214: the home page gets its own photo; contact/audit/thank-you/404 keep the phone art
+  if (["contact", "audit", "thank-you", "404"].includes(p)) return "home";
   if (/law/.test(p)) return "law";
   if (/clinic|medical/.test(p)) return "clinic";
   if (/immigration/.test(p)) return "immigration";
@@ -341,7 +343,9 @@ function injectHero1112(html, page, loc) {
   const key = heroKey(page);
   const alt = (heroAltMap()[key][loc.code] || heroAltMap()[key].en).replace(/"/g, "&quot;");
   const A = "/assets/hero-1112/";
-  const img = `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high">`;
+  const img = key === "homevan"
+    ? `<img src="${A}home-van-1280.webp" srcset="${A}home-van-640.webp 640w, ${A}home-van-1280.webp 1280w" sizes="(max-width: 1100px) 100vw, 560px" width="1280" height="720" alt="${alt}" fetchpriority="high">`
+    : `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high">`;
   let fig;
   if (/<section class="hero">\s*<div class="shell hero-grid">/.test(html)) {
     fig = `<figure class="ix-hero-art ix-hero-art--home"><picture>${img}</picture></figure>`;

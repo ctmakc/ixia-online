@@ -9,6 +9,8 @@
 
 /* Home: photo above the intake monitor in the right column; first on narrow screens */
 .hero-grid > .ix-hero-art--home img { aspect-ratio: 2 / 1; }
+/* media-1214: the home photo keeps the face in a short phone strip */
+.ix-hero-art--home img[src*="home-van"] { object-position: 50% 22%; }
 @media (min-width: 1101px) {
   .hero-grid:has(> .ix-hero-art) { row-gap: 18px; }
   .hero-grid > .ix-hero-art { grid-column: 2; grid-row: 1; align-self: end; }
