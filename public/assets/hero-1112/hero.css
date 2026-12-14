@@ -11,6 +11,11 @@
 .hero-grid > .ix-hero-art--home img { aspect-ratio: 2 / 1; }
 /* media-1214: the home photo keeps the face in a short phone strip */
 .ix-hero-art--home img[src*="home-van"] { object-position: 50% 22%; }
+/* video-1214: loop video over the home photo, same frame and crop */
+.ix-hero-art--home { position: relative; }
+.ix-hero-art--home video.hv { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); object-fit: cover; object-position: 50% 22%; border-radius: var(--r-lg); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.ix-hero-art--home video.hv.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ix-hero-art--home video.hv { display: none; } }
 @media (min-width: 1101px) {
   .hero-grid:has(> .ix-hero-art) { row-gap: 18px; }
   .hero-grid > .ix-hero-art { grid-column: 2; grid-row: 1; align-self: end; }

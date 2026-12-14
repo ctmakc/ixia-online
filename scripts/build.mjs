@@ -358,6 +358,7 @@ function stickyText() { return {
   fr: { note: "Carte des fuites gratuite", audit: "Demander un audit", brief: "Envoyer une demande", aria: "Demande" },
   ru: { note: "Бесплатная карта утечек", audit: "Запросить аудит", brief: "Отправить запрос", aria: "Заявка" },
 }; }
+function hvJs() { return "<script>/* hero loop video: starts only with motion allowed and no Save-Data; 720p or 1080p by drawn width; the photo under it stays the LCP image and the still for reduced motion; without the loop attribute it plays once and holds the last frame */(()=>{const rm=matchMedia('(prefers-reduced-motion: reduce)'),cn=navigator.connection;document.querySelectorAll('video[data-hv]').forEach(v=>{if(cn&&cn.saveData)return;const im=v.parentNode.querySelector('img');let on=0;const go=()=>{on=1;if(im)v.poster=im.currentSrc||im.src;const w=v.getBoundingClientRect().width*(devicePixelRatio||1)>1400?1920:1280;[['webm','video/webm; codecs=\"vp9\"'],['mp4','video/mp4']].forEach(([e,t])=>{const s=document.createElement('source');s.src=v.dataset.hv+'-'+w+'.'+e;s.type=t;v.appendChild(s)});v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.load();v.play().catch(()=>{})};new IntersectionObserver(es=>es.forEach(e=>{if(rm.matches)return v.pause();if(e.isIntersecting){on?v.ended||v.play().catch(()=>{}):go()}else if(on)v.pause()}),{rootMargin:'200px'}).observe(v);rm.addEventListener&&rm.addEventListener('change',()=>rm.matches?v.pause():on&&!v.ended&&v.play().catch(()=>{}))})})()</script>"; } // function: renderPage runs at top level before this line
 var heroCssCache; // var: renderPage runs at top level before this line
 function heroCss() {
   if (heroCssCache == null) heroCssCache = fs.readFileSync(path.join(root, "public/assets/hero-1112/hero.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s*\n\s*/g, "");
@@ -377,7 +378,11 @@ function injectHero1112(html, page, loc) {
     : `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high">`;
   let fig;
   if (/<section class="hero">\s*<div class="shell hero-grid">/.test(html)) {
-    fig = `<figure class="ix-hero-art ix-hero-art--home"><picture>${img}</picture></figure>`;
+    // video-1214: 8-second loop of the same frame over the home photo (photo stays for reduced motion and Save-Data)
+    const vid = key === "homevan"
+      ? `<video class="hv" data-hv="${A}home-van" poster="${A}home-van-640.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`
+      : "";
+    fig = `<figure class="ix-hero-art ix-hero-art--home"><picture>${img}</picture>${vid}</figure>` + (vid ? hvJs() : "");
     html = html.replace(/(<section class="hero">\s*<div class="shell hero-grid">)/, `$1\n          ${fig}`);
   } else if (/<section class="page-hero">\s*<div class="shell">/.test(html)) {
     fig = own ? `<figure class="ix-hero-art"><picture>${img}</picture></figure>`
