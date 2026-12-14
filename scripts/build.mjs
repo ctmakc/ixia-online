@@ -317,6 +317,31 @@ function heroAltMap() { return {
   local:       { en: "IXIA intake monitor: website form replied, inbox enquiry and missed call leaking, live chat captured", fr: "Moniteur d’accueil IXIA : formulaire traité, demande par courriel et appel manqué en fuite, chat capté", ru: "Монитор заявок IXIA: заявка с сайта отвечена, письмо и пропущенный звонок утекают, чат принят" },
   reading:     { en: "Close-up of a phone screen with blue and orange chat bubbles", fr: "Gros plan d’un écran de téléphone avec des bulles de discussion bleues et orange", ru: "Крупный план экрана телефона с синими и оранжевыми пузырями сообщений" },
 }; }
+// pages-1214: inner pages with their own photo instead of the shared section art.
+// file = public/assets/p1214/<name>-{640,1280,1920}.webp (+ -1200.jpg for schema); pos = object-position
+// (x matters for the 4:3 desktop crop, y for the phone strip).
+function pagePhotoMap() { return {
+  "services": { name: "paralegal-leaves-as-desk-phone-rings", w: 1672, h: 940, pos: "70% 40%",
+    en: "Paralegal in her coat leaving a small law firm reception at dusk while the desk phone lights up with an unanswered call",
+    fr: "Une assistante juridique en manteau quitte l’accueil d’un petit cabinet au crépuscule pendant que le téléphone du bureau s’allume sur un appel sans réponse",
+    ru: "Помощница юриста в пальто уходит из приёмной небольшой фирмы в сумерках, а на телефоне стойки загорается звонок, на который никто не ответит" },
+  "sectors": { name: "dental-front-desk-two-lines-patients-waiting", w: 1612, h: 906, pos: "40% 25%",
+    en: "Dental clinic receptionist answering one phone line while a second blinks and patients wait at the front desk",
+    fr: "Réceptionniste d’une clinique dentaire au téléphone pendant qu’une deuxième ligne clignote et que des patients attendent à l’accueil",
+    ru: "Администратор стоматологии отвечает на звонок, вторая линия мигает, у стойки ждут пациенты" },
+  "compare": { name: "answering-service-operator-near-midnight", w: 1672, h: 940, pos: "72% 38%",
+    en: "Answering-service operator with a headset taking a call near midnight on a mostly empty call floor",
+    fr: "Opératrice d’un service de réponse téléphonique, casque sur la tête, qui prend un appel vers minuit dans une salle presque vide",
+    ru: "Оператор службы приёма звонков в гарнитуре принимает звонок около полуночи в почти пустом зале" },
+  "compare/ai-intake-vs-generic-chatbot": { name: "man-types-question-in-car-outside-office", w: 1672, h: 940, pos: "35% 22%",
+    en: "Man in a parked car at night typing a long question on his phone, an envelope of documents on the seat beside him",
+    fr: "Un homme dans sa voiture garée, la nuit, tape une longue question sur son téléphone, une enveloppe de documents sur le siège à côté",
+    ru: "Мужчина ночью в машине набирает на телефоне длинный вопрос, рядом на сиденье конверт с документами" },
+  "compare/ai-intake-vs-crm-alone": { name: "sales-manager-sorts-unfollowed-lead-cards", w: 1672, h: 940, pos: "55% 30%",
+    en: "Sales manager sorting printed lead cards into piles, most without a follow-up mark, while a colleague takes a call",
+    fr: "Un directeur commercial trie des fiches de prospects imprimées, la plupart sans relance notée, pendant qu’un collègue est au téléphone",
+    ru: "Руководитель продаж раскладывает распечатанные карточки заявок по стопкам, на большинстве нет отметки о повторном звонке, коллега говорит по телефону" },
+}; }
 function heroKey(page) {
   const p = page || "";
   if (p === "") return "homevan"; // media-1214: the home page gets its own photo; contact/audit/thank-you/404 keep the phone art
@@ -340,10 +365,14 @@ function heroCss() {
 }
 function injectHero1112(html, page, loc) {
   if (html.includes("ix-hero-art")) return html;
-  const key = heroKey(page);
-  const alt = (heroAltMap()[key][loc.code] || heroAltMap()[key].en).replace(/"/g, "&quot;");
+  const own = pagePhotoMap()[page];
+  const key = own ? "own" : heroKey(page);
+  const alt = (own ? (own[loc.code] || own.en) : (heroAltMap()[key][loc.code] || heroAltMap()[key].en)).replace(/"/g, "&quot;");
   const A = "/assets/hero-1112/";
-  const img = key === "homevan"
+  const P = own ? `/assets/p1214/${own.name}` : "";
+  const img = own
+    ? `<img src="${P}-1280.webp" srcset="${P}-640.webp 640w, ${P}-1280.webp 1280w, ${P}-1920.webp ${own.w}w" sizes="(min-width: 861px) 460px, 100vw" width="${own.w}" height="${own.h}" alt="${alt}" fetchpriority="high" style="object-position:${own.pos}">`
+    : key === "homevan"
     ? `<img src="${A}home-van-1280.webp" srcset="${A}home-van-640.webp 640w, ${A}home-van-1280.webp 1280w" sizes="(max-width: 1100px) 100vw, 560px" width="1280" height="720" alt="${alt}" fetchpriority="high">`
     : `<img src="${A}${key}-wide.webp" width="1100" height="460" alt="${alt}" fetchpriority="high">`;
   let fig;
@@ -351,8 +380,17 @@ function injectHero1112(html, page, loc) {
     fig = `<figure class="ix-hero-art ix-hero-art--home"><picture>${img}</picture></figure>`;
     html = html.replace(/(<section class="hero">\s*<div class="shell hero-grid">)/, `$1\n          ${fig}`);
   } else if (/<section class="page-hero">\s*<div class="shell">/.test(html)) {
-    fig = `<figure class="ix-hero-art"><picture><source media="(min-width: 861px)" srcset="${A}${key}-43.webp" width="920" height="690">${img}</picture></figure>`;
+    fig = own ? `<figure class="ix-hero-art"><picture>${img}</picture></figure>`
+      : `<figure class="ix-hero-art"><picture><source media="(min-width: 861px)" srcset="${A}${key}-43.webp" width="920" height="690">${img}</picture></figure>`;
     html = html.replace(/(<section class="page-hero">\s*<div class="shell">)/, `$1\n          ${fig}`);
+    if (own) {
+      // the page's own photo as primaryImageOfPage (WebPage JSON-LD; the sitemap picks up the <img> by itself)
+      const url = localeUrl(loc, page);
+      const name = ((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || "").trim().replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’").replace(/&quot;/g, "\"");
+      const ld = { "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", url, name, inLanguage: loc.code,
+        primaryImageOfPage: { "@type": "ImageObject", contentUrl: `${siteUrl}${P}-1200.jpg`, width: 1200, height: Math.round(1200 * own.h / own.w), caption: own[loc.code] || own.en } };
+      html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n</head>`);
+    }
   } else return html;
   html = html.replace(/(<link rel="stylesheet" href="\/assets\/site\.css"\s*\/?>)/,
     `$1\n    <style>${heroCss()}</style>\n    <script defer src="${A}sticky.js"></script>`);
