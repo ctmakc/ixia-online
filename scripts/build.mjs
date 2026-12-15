@@ -86,6 +86,7 @@ const htmlPages = [
   "blog/how-to-fix-your-intake-chain-in-two-weeks",
   "blog/ai-receptionist-for-law-firms-canada",
   "blog/answering-service-vs-missed-call-text-back",
+  "news/amazon-connect-email-information-extraction-intake",
   "news/amazon-connect-ai-case-assistance-prefill",
   "news/microsoft-contact-center-intelligence-handover",
   "news",
@@ -99,7 +100,8 @@ const htmlPages = [
 // tail 07.12: the nine pages that were here (compare ×2, blog ×2, news ×5) got FR/RU dictionary entries,
 // so every page now ships in three languages with a full hreflang set (muginai I18N_MISSING_HREFLANG).
 // news-weekly-1207: the 07.12 news ships in English first; FR/RU follow with their dictionary entries.
-const enOnlyPages = new Set(["news/amazon-connect-ai-case-assistance-prefill"]);
+// news-wk1215-3: the 15.12 news ships in English only, like the 07.12 one.
+const enOnlyPages = new Set(["news/amazon-connect-email-information-extraction-intake", "news/amazon-connect-ai-case-assistance-prefill"]);
 const localesFor = (page) => enOnlyPages.has(page) ? [LOCALES[0]] : LOCALES;
 
 // Font preloads + og defaults injected into every <head>
