@@ -21,11 +21,12 @@
   },
   "services": {
     "fr": {
-      "title": "Accueil IA et pipeline de réponse aux leads | IXIA Online",
-      "description": "Trois lignes de service : bureau d'admission par IA, pipeline de réponse aux prospects et sprint de récupération de conversions. Commencez par un audit gratuit."
+      "title": "Services et forfaits IXIA : l’admission IA au même endroit",
+      "description": "Tous les services IXIA : AI Intake Desk, Lead Response Pipeline, Recovery Sprint, forfaits à 99 $ et 299 $ US, quatre pages sectorielles et cinq comparaisons."
     },
     "ru": {
-      "description": "Три направления услуг: стойка приёма на базе ИИ, конвейер реагирования на лиды и спринт восстановления конверсии. Начните с бесплатного аудита."
+      "title": "Услуги и тарифы IXIA: ИИ-приём обращений в одном месте",
+      "description": "Все услуги IXIA в одном месте: AI Intake Desk, Lead Response Pipeline, Recovery Sprint, тарифы $99 и $299, четыре отраслевые страницы и пять сравнений."
     }
   },
   "sectors": {
@@ -58,11 +59,12 @@
   },
   "pricing": {
     "fr": {
-      "title": "Tarifs — Carte des fuites, Starter et Pro | IXIA Online",
-      "description": "Tarifs IXIA simples : Cartographie des fuites gratuite, Starter à $99/mois, Pro à $299/mois et mise en œuvre clé en main. Essai gratuit de 14 jours, sans carte."
+      "title": "Prix IXIA 2026 : admission IA dès 99 $ par mois",
+      "description": "IXIA coûte 99 $ US par mois avec Starter et 299 $ avec Pro, essai gratuit de 14 jours sans carte. Forfaits, clés en main et Cartographie des fuites gratuite."
     },
     "ru": {
-      "description": "Простые цены IXIA: бесплатная Карта утечки выручки, Starter за $99/мес, Pro за $299/мес и внедрение под ключ. 14 дней бесплатно, без карты."
+      "title": "Цены IXIA 2026: ИИ-приём обращений от $99 в месяц",
+      "description": "IXIA стоит $99 в месяц на Starter и $299 на Pro (USD), 14 дней бесплатно и без карты. Таблица тарифов, внедрение под ключ и бесплатная Карта утечки."
     }
   },
   "product": {
@@ -154,41 +156,42 @@
   },
   "for/law-firms": {
     "fr": {
-      "description": "Les cabinets d'avocats perdent des clients à cause d'une admission lente et d'appels manqués. IXIA capte chaque demande et la transmet vite à la bonne personne."
+      "title": "Admission IA pour cabinets d’avocats dès 99 $/mois | IXIA",
+      "description": "Admission IA pour cabinets d’avocats : chaque demande Web reçoit une réponse en quelques instants, un suivi, des relances. Dès 99 $ par mois, essai de 14 jours."
     },
     "ru": {
-      "title": "ИИ-приём обращений для юридических фирм | IXIA Online",
-      "description": "Юридические фирмы теряют клиентов из-за медленного приёма, пропущенных звонков и слабого дожима. IXIA перехватывает каждое обращение и быстро передаёт его."
+      "title": "ИИ-приём обращений для юристов от $99 в месяц | IXIA",
+      "description": "ИИ-приём обращений для юрфирм: быстрый первый ответ на каждую заявку с сайта, живой Intake Monitor и повторные сообщения. От $99 в месяц, 14 дней бесплатно."
     }
   },
   "for/medical-clinics": {
     "fr": {
-      "title": "Admission des patients par IA pour cliniques | IXIA Online",
-      "description": "Les appels manqués et la surcharge de l'accueil freinent discrètement une clinique. IXIA aide à capter chaque demande et à la convertir en rendez-vous réservé."
+      "title": "Cliniques : réponses IA aux patients dès 99 $/mois | IXIA",
+      "description": "IXIA répond en quelques instants aux demandes Web de nouveaux patients, les suit dans l’Intake Monitor en direct et relance jusqu’au rendez-vous. Dès 99 $/mois."
     },
     "ru": {
-      "title": "ИИ-приём пациентов для медицинских клиник | IXIA Online",
-      "description": "Пропущенные звонки и перегрузка стойки регистрации тихо разрушают рост клиники. IXIA помогает перехватывать каждое обращение и превращать его в запись."
+      "title": "Приём обращений в клинику: ответы ИИ от $99/мес | IXIA",
+      "description": "IXIA сразу отвечает на заявки новых пациентов с сайта, держит каждую в живом Intake Monitor и пишет повторно до записи на приём. От $99 в месяц, пробный период."
     }
   },
   "for/immigration-consultants": {
     "fr": {
-      "title": "Admission par IA pour conseils en immigration | IXIA Online",
-      "description": "Les demandes d'immigration sont complexes et urgentes. IXIA qualifie les prospects, collecte les documents et relance sans perdre personne dans la file."
+      "title": "Admission IA pour consultants en immigration dès 99 $ | IXIA",
+      "description": "Admission IA pour les CRIC et cabinets d’immigration : première réponse selon le programme, Intake Monitor en direct et suivi, dès 99 $ US par mois."
     },
     "ru": {
-      "title": "ИИ-приём обращений для иммиграционных консультантов",
-      "description": "Иммиграционные обращения сложны и срочны. IXIA строит приём, который квалифицирует лиды, собирает документы и дожимает, не теряя клиентов в очереди."
+      "title": "ИИ-приём обращений для иммиграционных консультантов | IXIA",
+      "description": "ИИ-приём обращений для RCIC и иммиграционных фирм: первый ответ по программе, Живой Intake Monitor и повторные сообщения от $99 в месяц, 14 дней бесплатно."
     }
   },
   "for/local-service-businesses": {
     "fr": {
-      "title": "Admission par IA pour services locaux | IXIA Online",
-      "description": "Artisans, consultants, prestataires spécialisés : réponses lentes et absence de relance coûtent cher. IXIA corrige la chaîne d'admission sans refaire le CRM."
+      "title": "Admission IA pour services locaux dès 99 $ US | IXIA",
+      "description": "Demandes de soumission traitées en quelques instants, suivies dans l’Intake Monitor en direct et relancées selon la LCAP. Admission IA dès 99 $ US par mois."
     },
     "ru": {
-      "title": "ИИ-приём обращений для локального сервисного бизнеса",
-      "description": "Подрядчики, консультанты и профильные исполнители теряют выручку из-за медленных ответов и отсутствия дожима. IXIA чинит цепочку приёма без перестройки CRM."
+      "title": "ИИ-приём обращений для местного бизнеса от $99 | IXIA",
+      "description": "Ответ на запрос сметы почти сразу, Живой Intake Monitor и повторные сообщения по правилам CASL. ИИ-приём обращений для подрядчиков и мастеров от $99 в месяц."
     }
   },
   "blog": {
@@ -311,12 +314,12 @@
   },
   "news/immigration-levels-plan-2027-2029-consultant-intake": {
     "fr": {
-      "title": "Plan des niveaux 2027–2029 : que doivent faire les RCIC",
-      "description": "Le plan 2027–2029 d'IRCC garde la RP à 380 000, plus une mesure pour jusqu'à 200 000 personnes au Canada. Ce qui change pour l'accueil des RCIC."
+      "title": "Plan des niveaux 2027-2029 et voies pour Hong Kong : CRIC",
+      "description": "IRCC a fermé les voies de RP pour Hong Kong le 31 août 2026. Ce que les volets A et B et le permis de travail ouvert changent pour l’admission en 2027."
     },
     "ru": {
-      "title": "План уровней иммиграции 2027–2029: что делать RCIC",
-      "description": "План IRCC на 2027–2029 годы сохраняет 380 000 мест для ПМЖ и вводит отдельную меру: до 200 000 человек в Канаде. Что меняется в приёме обращений RCIC."
+      "title": "План уровней 2027–2029 и программы для Гонконга: RCIC",
+      "description": "IRCC закрыл программы ПМЖ для жителей Гонконга 31 августа 2026 года. Что потоки A и B и открытое разрешение на работу значат для приёма обращений в 2027."
     }
   },
   "news/ai-chatbot-disclosure-canada-privacy-commissioner": {
@@ -327,6 +330,36 @@
     "ru": {
       "title": "Уведомление об ИИ-чат-боте в Канаде: позиция OPC",
       "description": "23 октября 2026 года Уполномоченный по защите частной жизни Канады заявил: люди должны знать, когда ИИ-чат-бот собирает их данные. Что это значит."
+    }
+  },
+  "pricing/ai-receptionist-cost-canada": {
+    "fr": {
+      "title": "Coût d’une réceptionniste IA au Canada (2026) : 99-299 $",
+      "description": "Une réceptionniste IA coûte de 99 $ à 299 $ US par mois avec IXIA, contre une médiane Job Bank de 22,00 $ l’heure au Canada. Tableau et sources."
+    },
+    "ru": {
+      "title": "Стоимость ИИ-секретаря в Канаде (2026): $99–$299 в месяц",
+      "description": "ИИ-секретарь от IXIA стоит $99–$299 в месяц, а медианная ставка секретаря в Канаде по Job Bank составляет $22,00 в час. Таблица и источники."
+    }
+  },
+  "blog/casl-rules-for-automated-lead-follow-up": {
+    "fr": {
+      "title": "Règles de la LCAP pour les relances automatisées (2026)",
+      "description": "Ce que la LCAP exige des relances automatisées : consentement de six mois après une demande, soumissions exemptées, désabonnement en 10 jours ouvrables."
+    },
+    "ru": {
+      "title": "Правила CASL для автоматических писем по заявкам (2026)",
+      "description": "Что CASL требует от автоматических писем: согласие после заявки действует шесть месяцев, расчёт стоимости освобождён, отписка за 10 рабочих дней."
+    }
+  },
+  "about": {
+    "fr": {
+      "title": "À propos d’IXIA Online : admission IA pour les services",
+      "description": "IXIA Online conçoit l’admission et la relance IA pour avocats, cliniques, consultants en immigration et métiers. Dès 99 $ US par mois. Aucun lien avec Ixia."
+    },
+    "ru": {
+      "title": "О компании IXIA Online: ИИ-приём обращений для услуг",
+      "description": "IXIA Online делает ИИ-приём обращений и повторные письма для юристов, клиник, иммиграционных консультантов и мастеров. От $99 в месяц. Не связана с Ixia."
     }
   }
 }

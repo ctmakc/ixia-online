@@ -1284,5 +1284,6 @@
   "Phone script vs. routing": "Script téléphonique ou acheminement",
   "An answering service picks up the phone. It does not qualify, route by service line, or capture the after-hours digital inquiries that never ring at all.": "Une permanence téléphonique décroche le téléphone. Elle ne qualifie pas les demandes, ne les achemine pas selon le service et ne capte pas les demandes en ligne hors horaires, qui ne passent jamais par un appel.",
   "Clinic receptionist taking a patient request on the phone and writing it down while a patient waits in the background": "Réceptionniste de clinique qui prend la demande d’un patient au téléphone et la note, pendant qu’un patient attend au fond",
-  "Consultant drawing the path of an enquiry on a wall chart with an office manager, red dots marking where leads get lost": "Consultant qui trace le parcours d’une demande sur un tableau mural avec une responsable de bureau, des points rouges là où les clients se perdent"
+  "Consultant drawing the path of an enquiry on a wall chart with an office manager, red dots marking where leads get lost": "Consultant qui trace le parcours d’une demande sur un tableau mural avec une responsable de bureau, des points rouges là où les clients se perdent",
+  "About IXIA Online": "À propos d’IXIA Online"
 }

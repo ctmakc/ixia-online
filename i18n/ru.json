@@ -1284,5 +1284,6 @@
   "Phone script vs. routing": "Телефонный сценарий или маршрутизация",
   "An answering service picks up the phone. It does not qualify, route by service line, or capture the after-hours digital inquiries that never ring at all.": "Служба ответа на звонки снимает трубку. Она не квалифицирует обращения, не распределяет их по услугам и не ловит заявки из интернета в нерабочее время, которые вообще не приходят звонком.",
   "Clinic receptionist taking a patient request on the phone and writing it down while a patient waits in the background": "Администратор клиники принимает заявку пациента по телефону и записывает её, на заднем плане ждёт пациент",
-  "Consultant drawing the path of an enquiry on a wall chart with an office manager, red dots marking where leads get lost": "Консультант рисует на листе на стене путь заявки вместе с офис-менеджером, красные точки отмечают, где теряются клиенты"
+  "Consultant drawing the path of an enquiry on a wall chart with an office manager, red dots marking where leads get lost": "Консультант рисует на листе на стене путь заявки вместе с офис-менеджером, красные точки отмечают, где теряются клиенты",
+  "About IXIA Online": "Об IXIA Online"
 }

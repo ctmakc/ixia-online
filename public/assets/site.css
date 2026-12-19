@@ -103,7 +103,7 @@
 
   --font-display: 'Bricolage Grotesque', 'Bricolage Fallback', system-ui, sans-serif;
   --font-body:    'Archivo', 'Archivo Fallback', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --font-mono:    var(--font-body); /* wave1218: labels in the body face (ui-polish-check, owner law 06.12: no monospace on phones); JetBrains Mono no longer loaded */
 
   --ease: cubic-bezier(.2,.7,.3,1);
 }

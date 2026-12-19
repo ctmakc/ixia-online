@@ -76,3 +76,6 @@
   html.ix-cta-on body { padding-bottom: 72px; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) { .ix-sticky { transition: none; } }
+
+/* wave1218: the phone request bar hides while the mobile menu is open (ui-polish-check «мобильное меню») */
+body:has(.nav-links.open) .ix-sticky{display:none !important}
