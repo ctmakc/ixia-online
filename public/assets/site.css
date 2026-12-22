@@ -1385,3 +1385,8 @@ textarea { min-height: 128px; resize: vertical; }
   .nav-row .nav-quick { display: inline-flex; align-items: center; order: 2; margin-left: auto; min-height: 44px; padding: 0 14px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .82rem; font-weight: 600; white-space: nowrap; }
   .nav-row .nav-quick ~ .lang-switch { margin-left: 0; }
 }
+
+/* 22.12 ava: the dark call-to-action block stacks on phones; two columns squeezed the headline to one word per line */
+@media (max-width: 720px) {
+  .ink-block [style*="grid-template-columns:1fr auto"] { grid-template-columns: 1fr !important; gap: 24px !important; }
+}

@@ -72,16 +72,16 @@
                 <input id="company-name" name="company_name" type="text" required autocomplete="organization" />
               </div>
               <div class="field">
-                <label for="website">Website</label>
+                <label for="website">Website <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
                 <input id="website" name="website" type="url" placeholder="https://example.com" autocomplete="url" />
               </div>
               <div class="field-grid">
                 <div class="field">
-                  <label for="lead-volume">Approx. monthly leads</label>
+                  <label for="lead-volume">Approx. monthly leads <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
                   <input id="lead-volume" name="lead_volume" type="number" min="1" placeholder="e.g. 50" />
                 </div>
                 <div class="field">
-                  <label for="average-value">Average deal value (USD)</label>
+                  <label for="average-value">Average deal value (USD) <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
                   <input id="average-value" name="average_value" type="number" min="0" placeholder="e.g. 3500" />
                 </div>
               </div>
@@ -104,6 +104,7 @@
               <div class="stack-actions">
                 <button class="button button-primary" type="submit">Send Inquiry</button>
               </div>
+              <p class="note">Reply within 1 business day. <a class="inline-link" href="/privacy/">Privacy policy</a></p>
               <div class="form-status" role="status" aria-live="polite"></div>
             </form>
           </div>
