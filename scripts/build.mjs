@@ -184,8 +184,33 @@ function pagePath(page) { return page ? `/${page}/` : "/"; }
 function localeUrl(loc, page) { return `${siteUrl}${loc.dir ? "/" + loc.dir : ""}${pagePath(page)}`; }
 function localePath(loc, page) { return `${loc.dir ? "/" + loc.dir : ""}${pagePath(page)}`; }
 
+// gp-1221: money pages carry the same request form as /contact/ (one source, so labels and translations stay equal)
+function hasLeadForm(page) { return /^(services|sectors|product|results|how-it-works|pricing|for|compare)($|\/)/.test(page || ""); }
+var leadFormCache; // var: renderPage runs at top level before this line
+function leadFormBlock() {
+  if (leadFormCache == null) {
+    const src = fs.readFileSync(path.join(root, "contact/index.html"), "utf8");
+    const m = src.match(/<h2 style="margin-bottom:24px;">Send a brief<\/h2>\s*<form data-mail-form>[\s\S]*?<\/form>/);
+    if (!m) throw new Error("contact form not found");
+    leadFormCache = `      <section class="section-alt lead-block">\n        <div class="shell">\n          <div class="form-wrap contact-box" id="request-form">\n            ${m[0]}\n          </div>\n        </div>\n      </section>\n`;
+  }
+  return leadFormCache;
+}
+function injectLeadForm(raw, page) {
+  if (!hasLeadForm(page) || raw.includes("data-mail-form")) return raw;
+  const i = raw.lastIndexOf("</main>");
+  if (i < 0) throw new Error(`no </main> on ${page}`);
+  return raw.slice(0, i) + leadFormBlock() + raw.slice(i);
+}
+function injectHeaderCta(html, page, loc) {
+  if (["", "audit", "contact", "thank-you", "404"].includes(page || "")) return html;
+  const t = stickyText()[loc.code] || stickyText().en;
+  const href = hasLeadForm(page) ? "#request-form" : `${loc.dir ? "/" + loc.dir : ""}/audit/`;
+  return html.replace(/(<button class="nav-toggle")/, `<a class="nav-quick" href="${href}">${t.audit}</a>\n        $1`);
+}
+
 function renderPage(raw, page, loc) {
-  let html = raw.replaceAll("https://www.ixia.online", siteUrl);
+  let html = injectLeadForm(raw.replaceAll("https://www.ixia.online", siteUrl), page);
 
   if (loc.dir) html = translate(html, loc.code, page);
   if (loc.dir) html = localiseLinks(html, loc);
@@ -214,6 +239,7 @@ function renderPage(raw, page, loc) {
   html = injectLangSwitch(html, page, loc);
   html = injectAgencyCredit(html, loc);
   html = injectHero1112(html, page, loc);
+  html = injectHeaderCta(html, page, loc);
   html = deferGtag(html);
   html = injectClarity(html);
   html = deferCfBeacon(html);
@@ -315,9 +341,9 @@ function deferGtag(html) {
 function heroAltMap() { return {
   homevan:     { en: "Plumber in a navy work jacket by his open service van, answering a new customer enquiry on his phone in a suburban driveway", fr: "Plombier en veste de travail marine près de sa camionnette ouverte, qui répond au téléphone à une nouvelle demande de client dans une allée de banlieue", ru: "Сантехник в тёмно-синей рабочей куртке у открытого фургона отвечает по телефону на новую заявку клиента у дома в пригороде" },
   home:        { en: "Smartphone on a charging stand with chat bubbles rising from the screen", fr: "Smartphone sur son socle de charge, des bulles de discussion s’élèvent de l’écran", ru: "Смартфон на зарядной подставке, над экраном поднимаются пузыри сообщений" },
-  workflow:    { en: "IXIA Online card: stop losing leads to slow intake, with replied, missed-call and recovered status chips", fr: "Carte IXIA Online : ne perdez plus de clients à cause d’un accueil lent, avec les statuts répondu, appel manqué et récupéré", ru: "Карточка IXIA Online: не теряйте заявки из-за медленного ответа, со статусами «ответили», «пропущенный звонок», «возвращено»" },
+  path:        { en: "Two people trace how an enquiry moves through a diagram drawn on an office wall", fr: "Deux personnes suivent le parcours d’une demande sur un schéma dessiné au mur", ru: "Двое разбирают путь заявки по схеме на стене офиса" },
   law:         { en: "Closed client folders on an office desk by a bright window", fr: "Dossiers clients fermés sur un bureau près d’une fenêtre lumineuse", ru: "Закрытые папки клиентов на офисном столе у светлого окна" },
-  clinic:      { en: "IXIA intake monitor: a live chat captured, a missed after-hours call leaking, website forms replied in 38 seconds", fr: "Moniteur d’accueil IXIA : chat capté, appel manqué hors heures en fuite, formulaires du site traités en 38 secondes", ru: "Монитор заявок IXIA: чат принят, пропущенный вечерний звонок утекает, заявки с сайта отвечены за 38 секунд" },
+  frontdesk:   { en: "Clinic receptionist takes a patient call and writes a note at the front desk", fr: "Réceptionniste d’une clinique répondant à un appel et prenant des notes à l’accueil", ru: "Администратор клиники принимает звонок пациента и делает пометку на стойке" },
   immigration: { en: "Red maple leaf resting on document folders on an office desk", fr: "Feuille d’érable rouge posée sur des dossiers, sur un bureau", ru: "Красный кленовый лист на папках с документами на офисном столе" },
   local:       { en: "IXIA intake monitor: website form replied, inbox enquiry and missed call leaking, live chat captured", fr: "Moniteur d’accueil IXIA : formulaire traité, demande par courriel et appel manqué en fuite, chat capté", ru: "Монитор заявок IXIA: заявка с сайта отвечена, письмо и пропущенный звонок утекают, чат принят" },
   reading:     { en: "Close-up of a phone screen with blue and orange chat bubbles", fr: "Gros plan d’un écran de téléphone avec des bulles de discussion bleues et orange", ru: "Крупный план экрана телефона с синими и оранжевыми пузырями сообщений" },
@@ -352,10 +378,10 @@ function heroKey(page) {
   if (p === "") return "homevan"; // media-1214: the home page gets its own photo; contact/audit/thank-you/404 keep the phone art
   if (["contact", "audit", "thank-you", "404"].includes(p)) return "home";
   if (/law/.test(p)) return "law";
-  if (/clinic|medical/.test(p)) return "clinic";
+  if (/clinic|medical/.test(p)) return "frontdesk";
   if (/immigration/.test(p)) return "immigration";
   if (/^(for|sectors)$|local-service/.test(p)) return "local";
-  if (/^(services|product|how-it-works|pricing|results)$|^compare/.test(p)) return "workflow";
+  if (/^(services|product|how-it-works|pricing|results)$|^compare/.test(p)) return "path";
   return "reading";
 }
 function stickyText() { return {
@@ -408,7 +434,7 @@ function injectHero1112(html, page, loc) {
   const pre = loc.dir ? `/${loc.dir}` : "";
   const [href, label] = page === "audit" ? ["#request-form", t.audit]
     : page === "contact" ? ["#brief-form", t.brief]
-    : [`${pre}/audit/`, t.audit];
+    : [hasLeadForm(page) ? "#request-form" : `${pre}/audit/`, t.audit];
   const bar = `<div class="ix-sticky" role="region" aria-label="${t.aria}"><span class="ix-sticky-note">${t.note}</span>` +
     `<a class="button button-primary" href="${href}">${label}</a></div>\n`;
   const i = html.lastIndexOf("</body>");

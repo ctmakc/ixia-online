@@ -1371,3 +1371,17 @@ textarea { min-height: 128px; resize: vertical; }
   section > .shell > h2:first-child { margin-top: 0 !important; }
   .footer { margin-top: 16px; }
 }
+
+/* gp-1221: request button in the phone header, form block on money pages */
+.nav-quick { display: none; }
+.lead-block .contact-box { max-width: 720px; margin: 0 auto; }
+#request-form { scroll-margin-top: 84px; }
+[data-mail-form] > .field, [data-mail-form] > .field-grid, [data-mail-form] .field-grid > .field + .field { margin-top: 14px; }
+[data-mail-form] > .stack-actions { margin-top: 18px; }
+[data-mail-form] .field-grid > .field + .field { margin-top: 0; }
+.nav-compact .nav-row .nav-quick { display: inline-flex; align-items: center; order: 2; margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .86rem; font-weight: 600; white-space: nowrap; }
+.nav-compact .nav-row .nav-quick ~ .lang-switch { margin-left: 0; }
+@media (max-width: 640px) {
+  .nav-row .nav-quick { display: inline-flex; align-items: center; order: 2; margin-left: auto; min-height: 44px; padding: 0 14px; border-radius: 8px; background: var(--accent); color: #fff; font-size: .82rem; font-weight: 600; white-space: nowrap; }
+  .nav-row .nav-quick ~ .lang-switch { margin-left: 0; }
+}
