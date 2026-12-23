@@ -743,6 +743,12 @@ function nameListItems(dir) {
       const visit = (node) => {
         if (!node || typeof node !== "object") return;
         if (node["@type"] === "ListItem" && node.url && !node.name && !node.item) {
+          // a fr/ru list points at its own language version when that page exists
+          const lang = path.relative(dist, abs).split(path.sep)[0];
+          const pathname = new URL(node.url, siteUrl).pathname;
+          if ((lang === "fr" || lang === "ru") && !pathname.startsWith(`/${lang}/`) && fs.existsSync(path.join(dist, lang, pathname, "index.html"))) {
+            node.url = `${siteUrl}/${lang}${pathname}`;
+          }
           const file = path.join(dist, new URL(node.url, siteUrl).pathname, "index.html");
           const h1 = fs.existsSync(file) && (fs.readFileSync(file, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
           const name = h1 && h1.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
