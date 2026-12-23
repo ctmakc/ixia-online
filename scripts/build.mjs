@@ -725,4 +725,34 @@ function finishAssets() {
     }
   };
   walk(dist);
+  nameListItems(dist);
+}
+
+// err1223: an ItemList entry that carries only a url has no name for Google's rich results (and muginai flags it);
+// take the name from the H1 of the built target page, so it follows the page in every language.
+function nameListItems(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, e.name);
+    if (e.isDirectory()) { if (e.name !== "assets") nameListItems(abs); continue; }
+    if (!e.name.endsWith(".html")) continue;
+    const html = fs.readFileSync(abs, "utf8");
+    const out = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, open, body, close) => {
+      if (!body.includes("ItemList")) return m;
+      const data = JSON.parse(body);
+      let changed = false;
+      const visit = (node) => {
+        if (!node || typeof node !== "object") return;
+        if (node["@type"] === "ListItem" && node.url && !node.name && !node.item) {
+          const file = path.join(dist, new URL(node.url, siteUrl).pathname, "index.html");
+          const h1 = fs.existsSync(file) && (fs.readFileSync(file, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1];
+          const name = h1 && h1.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+          if (name) { node.name = name; changed = true; }
+        }
+        Object.values(node).forEach(visit);
+      };
+      visit(data);
+      return changed ? open + JSON.stringify(data).replace(/</g, "\\u003c") + close : m;
+    });
+    if (out !== html) fs.writeFileSync(abs, out);
+  }
 }
