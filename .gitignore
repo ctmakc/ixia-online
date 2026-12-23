@@ -3,3 +3,6 @@ dist/
 .env
 .env.local
 *.log
+
+# internal notes stay out of the public repo
+/DEPLOY.md
