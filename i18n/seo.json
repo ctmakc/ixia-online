@@ -1,11 +1,11 @@
 {
   "/": {
     "fr": {
-      "title": "Accueil IA pour entreprises de services | IXIA Online",
+      "title": "IXIA : admission IA pour avocats et entreprises de services",
       "description": "IXIA Online conçoit des systèmes d'admission par IA pour cabinets d'avocats, cliniques et entreprises de services perdant des revenus par des réponses lentes."
     },
     "ru": {
-      "title": "AI-системы приёма обращений для сервисного бизнеса",
+      "title": "IXIA — ИИ-приём заявок для юристов и сервисных компаний",
       "description": "IXIA Online строит системы приёма обращений на базе ИИ для юридических фирм, клиник и сервисных компаний, теряющих выручку из-за медленных ответов."
     }
   },
@@ -254,12 +254,12 @@
   },
   "compare/ai-intake-vs-answering-service": {
     "fr": {
-      "title": "Admission IA vs permanence téléphonique | IXIA Online",
-      "description": "Admission par IA ou permanence téléphonique : qualification, acheminement et capture numérique hors horaires face aux scripts d'appel génériques."
+      "title": "Admission IA ou permanence : coût, rapidité, demandes",
+      "description": "Réceptionniste IA ou permanence téléphonique : coût, rapidité de la première réponse et saisie des demandes, avec les forfaits IXIA dès 99 $ US par mois."
     },
     "ru": {
-      "title": "ИИ-приём или служба ответа на звонки | IXIA Online",
-      "description": "Система приёма обращений на базе ИИ и служба ответа на звонки: квалификация, маршрутизация и обращения в нерабочее время против общих сценариев."
+      "title": "ИИ-приём или служба ответа: цена, скорость, заявки",
+      "description": "ИИ-администратор или служба ответа на звонки: цена, скорость первого ответа и приём заявок рядом, тарифы IXIA от $99 в месяц (USD)."
     }
   },
   "blog/ai-receptionist-for-law-firms-canada": {

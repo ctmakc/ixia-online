@@ -139,7 +139,7 @@ for (const page of htmlPages) {
   if (!fs.existsSync(src)) continue;
   const raw = fs.readFileSync(src, "utf8");
   for (const loc of localesFor(page)) {
-    const out = withByline(renderPage(raw, page, loc), loc, page);
+    const out = addPageSchema(withByline(renderPage(raw, page, loc), loc, page), page, loc);
     const dstDir = path.join(dist, loc.dir, page);
     fs.mkdirSync(dstDir, { recursive: true });
     fs.writeFileSync(path.join(dstDir, "index.html"), out);
@@ -198,6 +198,8 @@ function leadFormBlock() {
   return leadFormCache;
 }
 function injectLeadForm(raw, page) {
+  // shagi-1224: the home page carries the same form right under the first screen
+  if (!page && !raw.includes("data-mail-form")) return raw.replace(/(<section class="hero">[\s\S]*?<\/section>\n)/, (m) => m + leadFormBlock());
   if (!hasLeadForm(page) || raw.includes("data-mail-form")) return raw;
   const i = raw.lastIndexOf("</main>");
   if (i < 0) throw new Error(`no </main> on ${page}`);
@@ -242,12 +244,43 @@ function renderPage(raw, page, loc) {
   html = injectHero1112(html, page, loc);
   html = injectHeaderCta(html, page, loc);
   html = deferGtag(html);
+  html = consentDefault(html);
   html = injectClarity(html);
   html = deferCfBeacon(html);
   html = nameReadLinks(html);
   html = localiseBreadcrumbs(html, loc);
   html = moreNews(html, page, loc);
   return html;
+}
+
+// shagi-1224: GA4 consent default for EEA, UK and Switzerland (the site has no consent banner); must precede gtag('js')
+function consentDefault(html) {
+  const region = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" ");
+  const call = `gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:${JSON.stringify(region).replace(/"/g, "'")}});`;
+  return html.replace(/gtag\('js',\s*new Date\(\)\);/, (m) => call + m);
+}
+
+// shagi-1224: Article for comparison pages (their byline already names IXIA Online) and WebPage for privacy
+function addPageSchema(html, page, loc) {
+  const isCompare = String(page).startsWith("compare/");
+  if (!isCompare && page !== "privacy") return html;
+  const url = localeUrl(loc, page);
+  const clean = (v) => String(v || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;|&rsquo;/g, "’").replace(/&quot;/g, "\"").replace(/\s+/g, " ").trim();
+  const headline = clean((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1]);
+  const description = clean((html.match(/<meta name="description" content="([^"]*)"/) || [])[1]);
+  const org = { "@type": "Organization", name: "IXIA Online", url: siteUrl, logo: { "@type": "ImageObject", url: `${siteUrl}/favicon.svg` } };
+  let ld;
+  if (isCompare) {
+    if (/"@type":\s*"(BlogPosting|Article|NewsArticle)"/.test(html)) return html;
+    let first = "";
+    try { first = execFileSync("git", ["log", "--diff-filter=A", "--format=%cI", "--", `${page}/index.html`], { cwd: root, encoding: "utf8" }).trim().split("\n").pop(); } catch {}
+    const image = (html.match(/<meta property="og:image" content="([^"]+)"/) || [])[1] || `${siteUrl}/assets/og.png`;
+    ld = { "@context": "https://schema.org", "@type": "Article", headline, description, image: [image], inLanguage: loc.code,
+      mainEntityOfPage: url, datePublished: first || pageLastmod(page), dateModified: pageLastmod(page), author: org, publisher: org };
+  } else {
+    ld = { "@context": "https://schema.org", "@type": "WebPage", "@id": url + "#webpage", url, name: headline, description, inLanguage: loc.code };
+  }
+  return html.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n</head>`);
 }
 
 // all100 05.12: listing buttons «Read →» / «Lire →» / «Читать →» (and «Read comparison →») all had the same text
