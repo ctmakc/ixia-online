@@ -1,0 +1,9 @@
+# The default rules stay on. Exactly one value is allowed: public Cloudflare Web Analytics beacon token of ixia.online.
+# Checked against the live site 24.12.2026. No files, folders or rules are excluded.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "public Cloudflare Web Analytics beacon token of ixia.online"
+regexTarget = "match"
+regexes = ['''50ef65bcc20c4bb29523b1774f5ae308''']
