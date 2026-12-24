@@ -198,8 +198,8 @@ function leadFormBlock() {
   return leadFormCache;
 }
 function injectLeadForm(raw, page) {
-  // shagi-1224: the home page carries the same form right under the first screen
-  if (!page && !raw.includes("data-mail-form")) return raw.replace(/(<section class="hero">[\s\S]*?<\/section>\n)/, (m) => m + leadFormBlock());
+  // shagi-1224: the home page carries the same form before the blog block; the first screen links to it (the phone sticky bar hides while a form is in view)
+  if (!page && !raw.includes("data-mail-form")) return raw.replace("<!-- BLOG PREVIEW -->", (m) => leadFormBlock() + "      " + m);
   if (!hasLeadForm(page) || raw.includes("data-mail-form")) return raw;
   const i = raw.lastIndexOf("</main>");
   if (i < 0) throw new Error(`no </main> on ${page}`);
