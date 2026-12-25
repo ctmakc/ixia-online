@@ -216,14 +216,14 @@ function injectHeaderCta(html, page, loc) {
 function renderPage(raw, page, loc) {
   let html = injectLeadForm(raw.replaceAll("https://www.ixia.online", siteUrl), page);
 
-  // gaidy-1224: a page may carry its own <main> for a locale (main.<code>.html). "fr" is a finished
-  // translation and goes in after the dictionary pass; "ru" is the previous EN body and is translated as before.
+  // gaidy-1224: a page may carry its own <main> for a locale (main.<code>.html). "fr" and "ru" are finished
+  // translations and goes in after the dictionary pass; 
   const ownMain = path.join(root, page, `main.${loc.code}.html`);
   let finished = "";
   if (loc.dir && fs.existsSync(ownMain)) {
     const body = fs.readFileSync(ownMain, "utf8");
-    if (loc.code === "fr") finished = body;
-    html = html.replace(/<main>[\s\S]*<\/main>/, () => (finished ? "<main><!--own-main--></main>" : body));
+    finished = body;
+    html = html.replace(/<main>[\s\S]*<\/main>/, () => "<main><!--own-main--></main>");
   }
   if (loc.dir) html = translate(html, loc.code, page);
   if (loc.dir) html = localiseLinks(html, loc);
