@@ -1,9 +1,13 @@
 /* IXIA Online — site.js */
 
 // ── REVENUE CALCULATOR ─────────────────────────────────────────
-const currency = new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', maximumFractionDigits: 0
-});
+// calculator output follows the page language (digit groups, decimal mark, unit)
+const CALC = {
+  ru: { money: n => '$' + Math.round(n).toLocaleString('ru-RU'), deals: n => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' сделок/мес' },
+  fr: { money: n => Math.round(n).toLocaleString('fr-CA') + ' $', deals: n => n.toLocaleString('fr-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' affaires/mois' },
+  en: { money: n => '$' + Math.round(n).toLocaleString('en-US'), deals: n => n.toFixed(1) + ' deals/mo' }
+}[(document.documentElement.lang || 'en').slice(0, 2)];
+const calcText = CALC || { money: n => '$' + Math.round(n).toLocaleString('en-US'), deals: n => n.toFixed(1) + ' deals/mo' };
 
 document.querySelectorAll('[data-revenue-calculator]').forEach(calc => {
   const f = {
@@ -27,9 +31,9 @@ document.querySelectorAll('[data-revenue-calculator]').forEach(calc => {
     const monthly   = leads * closeRate * avgDeal * leak;
     const annual    = monthly * 12;
     const rescued   = leads * closeRate * leak;
-    if (out.monthly) out.monthly.textContent = currency.format(monthly);
-    if (out.annual)  out.annual.textContent  = currency.format(annual);
-    if (out.rescued) out.rescued.textContent = rescued.toFixed(1) + ' deals/mo';
+    if (out.monthly) out.monthly.textContent = calcText.money(monthly);
+    if (out.annual)  out.annual.textContent  = calcText.money(annual);
+    if (out.rescued) out.rescued.textContent = calcText.deals(rescued);
   }
 
   Object.values(f).forEach(el => el.addEventListener('input', update));
