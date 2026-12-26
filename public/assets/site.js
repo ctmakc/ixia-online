@@ -4,7 +4,7 @@
 // calculator output follows the page language (digit groups, decimal mark, unit)
 const CALC = {
   ru: { money: n => '$' + Math.round(n).toLocaleString('ru-RU'), deals: n => n.toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' сделок/мес' },
-  fr: { money: n => Math.round(n).toLocaleString('fr-CA') + ' $', deals: n => n.toLocaleString('fr-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' affaires/mois' },
+  fr: { money: n => Math.round(n).toLocaleString('fr-CA') + ' $', deals: n => n.toLocaleString('fr-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' contrats/mois' },
   en: { money: n => '$' + Math.round(n).toLocaleString('en-US'), deals: n => n.toFixed(1) + ' deals/mo' }
 }[(document.documentElement.lang || 'en').slice(0, 2)];
 const calcText = CALC || { money: n => '$' + Math.round(n).toLocaleString('en-US'), deals: n => n.toFixed(1) + ' deals/mo' };
