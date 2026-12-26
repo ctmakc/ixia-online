@@ -43,16 +43,13 @@ const pageDict = {
   fr: JSON.parse(fs.readFileSync(path.join(root, "i18n/fr.pages.json"), "utf8")),
   ru: JSON.parse(fs.readFileSync(path.join(root, "i18n/ru.pages.json"), "utf8")),
 };
-const pageTrans = new Map();
+// No cache: each page is translated once per locale, and keeping every compiled page regex alive overflows V8's
+// fixed code range ("heap out of memory" at ~530 MB) once enough pages have their own dictionary.
 function transFor(code, page) {
   const own = pageDict[code]?.[page];
   if (!own) return { d: dict[code], re: transRe[code] };
-  const id = `${code}:${page}`;
-  if (!pageTrans.has(id)) {
-    const d = { ...dict[code], ...own };
-    pageTrans.set(id, { d, re: buildRe(d) });
-  }
-  return pageTrans.get(id);
+  const d = { ...dict[code], ...own };
+  return { d, re: buildRe(d) };
 }
 
 // Per-page FR/RU <title> + meta description where the dictionary translation of the

@@ -56,7 +56,7 @@
     "A built intake system treats reliability as the product, not an afterthought. Steps are monitored, failures surface immediately, and there is a clear owner and playbook so a small change to your site never quietly takes down your lead flow.": "Для системы приёма под ключ надёжность и есть продукт. Шаги под контролем, о сбоях становится известно сразу, есть понятный ответственный и регламент, поэтому небольшая правка на сайте никогда тихо не обрушит поток лидов.",
     "If you have technical depth in-house and the volume to justify owning it, a DIY stack can absolutely work — as long as someone is genuinely accountable for keeping it alive.": "Если у вас есть свои технические специалисты и поток обращений, ради которого стоит держать систему у себя, самодельная связка вполне может работать. При условии, что кто-то действительно отвечает за то, чтобы она жила.",
     "For everyone else, the honest trade-off is this: a DIY automation saves money on subscriptions and spends it on fragility. Every silent break, every missing follow-up, every lead that arrives and goes nowhere is a cost that never shows up on an invoice but shows up in revenue. A built system costs more upfront and removes that whole category of loss.": "Для всех остальных честный расклад такой: самодельная автоматизация экономит на подписках и тратит сэкономленное на хрупкость. Каждая тихая поломка, каждый пропущенный дожим, каждый лид, который пришёл и пропал, стоят денег, которых не видно в счетах, зато видно в выручке. Система под ключ дороже на старте и убирает весь этот класс потерь.",
-    ", the right question is \"what reliably converts the demand we already pay to generate?\" The Revenue Leak Map puts a number on what your current setup is leaking.": ", правильный вопрос звучит так: «что надёжно превращает в клиентов спрос, за который мы уже платим?» Revenue Leak Map показывает в цифрах, сколько теряет ваша нынешняя схема.",
+    ", the right question is \"what reliably converts the demand we already pay to generate?\" The Revenue Leak Map puts a number on what your current setup is leaking.": " правильный вопрос звучит так: «что надёжно превращает в клиентов спрос, за который мы уже платим?» Revenue Leak Map показывает в цифрах, сколько теряет ваша нынешняя схема.",
     "A DIY stack often sends one reply and stops. Buyers in legal, medical, and immigration categories often need several touchpoints before they commit. A": "Самодельная связка часто отправляет один ответ и замолкает. Клиентам в юридической, медицинской и иммиграционной сферах обычно нужно несколько точек контакта, прежде чем они решатся.",
     "built intake system": "Система приёма под ключ",
     "carries a follow-up spine that keeps working on quiet leads — the hardest part to maintain by hand.": "ведёт цепочку дожима, которая продолжает работать с замолчавшими лидами. Именно эту часть труднее всего поддерживать вручную.",
@@ -111,11 +111,11 @@
     "The inquiries that never ring are the ones you are losing": "Вы теряете именно те обращения, при которых телефон не звонит",
     "An answering service is measured by how few calls it drops. But for most service businesses, the leak is no longer on the phone line at all.": "Службу ответа на звонки оценивают по тому, сколько звонков она пропускает. Но у большинства сервисных компаний утечка давно уже не на телефонной линии.",
     "A prospective immigration client fills out your form at 10pm, comparing you against two other firms. A patient researching a specialist submits a contact request on Sunday afternoon. A business owner emails three lawyers on a Friday evening and books with whoever replies first on Monday morning. None of those leads ever picked up a phone — so an answering service never saw them.": "Потенциальный клиент по иммиграции заполняет вашу форму в 10 вечера и сравнивает вас ещё с двумя фирмами. Пациент, который ищет специалиста, отправляет заявку в воскресенье днём. Владелец бизнеса в пятницу вечером пишет трём юристам и в понедельник утром идёт к тому, кто ответит первым. Никто из этих лидов не брал телефон, поэтому служба ответа на звонки их так и не увидела.",
-    "Meanwhile, the calls the service does take arrive as flat messages: a name, a number, and a sentence. There is no qualification, no routing, and no sense of whether this is a $20,000 case or a misdial. Your team still has to triage everything from scratch, and the high-value inquiry waits in the same undifferentiated queue as everything else.": "При этом звонки, которые служба всё же принимает, доходят до вас плоскими сообщениями: имя, номер и одна фраза. Нет ни квалификации, ни маршрутизации, ни понимания, дело ли это на $20,000 или ошибка номером. Вашей команде всё равно приходится разбирать всё с нуля, и дорогое обращение ждёт в одной общей очереди со всем остальным.",
+    "Meanwhile, the calls the service does take arrive as flat messages: a name, a number, and a sentence. There is no qualification, no routing, and no sense of whether this is a $20,000 case or a misdial. Your team still has to triage everything from scratch, and the high-value inquiry waits in the same undifferentiated queue as everything else.": "При этом звонки, которые служба всё же принимает, доходят до вас плоскими сообщениями: имя, номер и одна фраза. Нет ни квалификации, ни маршрутизации, ни понимания, дело ли это на $20 000 или ошибка номером. Вашей команде всё равно приходится разбирать всё с нуля, и дорогое обращение ждёт в одной общей очереди со всем остальным.",
     "An AI intake system closes both gaps. It captures digital inquiries the instant they arrive, qualifies them by service type, routes them to the right person with context, and starts a follow-up sequence — so the after-hours lead and the daytime call both move toward booked instead of sitting still.": "Система приёма обращений на базе ИИ закрывает оба пробела. Она перехватывает цифровые обращения в момент поступления, квалифицирует их по типу услуги, передаёт нужному человеку с контекстом и запускает цепочку дожима. Так и лид из нерабочего времени, и дневной звонок двигаются к записи и не застревают.",
     "If nearly all of your demand arrives by phone and you mainly need overflow coverage, an answering service may be enough on its own.": "Если почти весь ваш спрос приходит по телефону и вам в основном нужна подстраховка при перегрузке, службы ответа на звонки может хватить и одной.",
     "For most modern service businesses, though, the phone is only one channel — and often not the busiest one. An answering service and an AI intake system are not really competing: the service keeps the phone covered, while the intake system handles qualification, routing, after-hours digital capture, and follow-up. Used together, nothing falls through the gap between a captured call and a booked client.": "Но у большинства современных сервисных компаний телефон лишь один из каналов, и часто не самый загруженный. Служба ответа на звонки и система приёма обращений на базе ИИ на самом деле не конкурируют: служба закрывает телефон, а система приёма берёт на себя квалификацию, маршрутизацию, перехват цифровых обращений в нерабочее время и дожим. Если использовать их вместе, ничего не теряется между принятым звонком и записанным клиентом.",
-    ", the cost of an after-hours inquiry that never rang a phone is real money. The Revenue Leak Map audit puts a number on exactly how much of that demand your current setup is missing.": ", обращение в нерабочее время, при котором телефон так и не зазвонил, стоит реальных денег. Аудит Revenue Leak Map показывает в цифрах, какую именно часть этого спроса упускает ваша нынешняя схема.",
+    ", the cost of an after-hours inquiry that never rang a phone is real money. The Revenue Leak Map audit puts a number on exactly how much of that demand your current setup is missing.": " обращение в нерабочее время, при котором телефон так и не зазвонил, стоит реальных денег. Аудит Revenue Leak Map показывает в цифрах, какую именно часть этого спроса упускает ваша нынешняя схема.",
     "That is the biggest gap. A large share of demand now arrives as forms, chat, and email that never ring a phone. An answering service only handles calls, so after-hours digital inquiries sit untouched until morning. A": "Это самый большой пробел. Большая часть спроса сейчас приходит через формы, чат и почту, и телефон при этом не звонит. Служба ответа на звонки работает только со звонками, поэтому цифровые обращения в нерабочее время лежат нетронутыми до утра.",
     "built intake system": "Система приёма под ключ",
     "captures them instantly.": "перехватывает их мгновенно.",
@@ -255,7 +255,7 @@
     "Individuals can make written representations to an employee able to review the decision (s. 63(6)).": "Люди могут направить письменные возражения сотруднику, который вправе пересмотреть решение (ст. 63(6)).",
     "The same bill text sets a maximum administrative monetary penalty of $10 million or 3% of the organization's gross global revenue, whichever is greater (s. 114), and, for the offences listed in s. 145, fines on indictment of up to $25 million or 5% of gross global revenue, whichever is greater. The Act would come into force on a day fixed by order of the Governor in Council (s. 147). Whether automated intake triage reaches the \"significant effect\" threshold is a question for privacy counsel. The practical preparation is the same either way: keep a record of what the AI collects, what it decides, and where a person steps in.": "Тот же текст законопроекта устанавливает максимальный административный денежный штраф в $10 млн или 3% валовой мировой выручки организации, в зависимости от того, что больше (ст. 114), а за правонарушения из ст. 145 штрафы по обвинительному акту до $25 млн или 5% валовой мировой выручки, в зависимости от того, что больше. Закон вступит в силу в день, установленный постановлением генерал-губернатора в совете (ст. 147). Достигает ли автоматическая сортировка обращений порога «существенных последствий», решает юрист по защите персональных данных. Практическая подготовка в любом случае одна: вести учёт того, что ИИ собирает, что он решает и где подключается человек.",
     "Measuring the leak: missed calls and response time": "Как измерить утечку: пропущенные звонки и время ответа",
-    "The intake leak is the share of enquiries that never reach a consultation because nobody answered, answered late, or never followed up. Five numbers from your phone system and inbox are enough to size it:": "Утечка при приёме обращений: это доля обращений, которые так и не дошли до консультации, потому что никто не ответил, ответил поздно или не продолжил разговор. Чтобы оценить её размер, хватит пяти цифр из вашей телефонной системы и почты:",
+    "The intake leak is the share of enquiries that never reach a consultation because nobody answered, answered late, or never followed up. Five numbers from your phone system and inbox are enough to size it:": "Утечка при приёме обращений — это доля обращений, которые так и не дошли до консультации, потому что никто не ответил, ответил поздно или не продолжил разговор. Чтобы оценить её размер, хватит пяти цифр из вашей телефонной системы и почты:",
     "Missed-call rate, split by business hours and after hours.": "Доля пропущенных звонков отдельно в рабочее и нерабочее время.",
     "Median time from first contact to first human reply.": "Медианное время от первого контакта до первого ответа человека.",
     "Share of enquiries that arrive outside office hours.": "Доля обращений, которые приходят вне рабочих часов.",
@@ -284,7 +284,7 @@
     "A step-by-step version of this plan for any service firm is in": "Пошаговая версия этого плана для любой сервисной компании есть в статье",
     "how to fix your intake chain in two weeks": "как наладить цепочку приёма обращений за две недели",
     "Why law firms work with IXIA": "Почему юридические фирмы работают с IXIA",
-    "IXIA is an operator-led implementation team for intake and follow-up at service businesses with expensive leads.": "IXIA: команда внедрения во главе с практиками, которая налаживает приём обращений и дожим в сервисных компаниях с дорогими лидами.",
+    "IXIA is an operator-led implementation team for intake and follow-up at service businesses with expensive leads.": "IXIA — команда внедрения во главе с практиками, которая налаживает приём обращений и дожим в сервисных компаниях с дорогими лидами.",
     "Human review and escalation paths are part of every AI Intake Desk build.": "Проверка человеком и маршруты передачи человеку входят в каждую сборку AI Intake Desk.",
     "The system runs on your existing tools; in most cases no new CRM is required.": "Система работает на ваших нынешних инструментах; в большинстве случаев новая CRM не нужна.",
     "You own the playbook, the templates and the system.": "Регламент, шаблоны и система принадлежат вам.",
@@ -300,7 +300,9 @@
     "FAQ: AI receptionists for Canadian law firms": "Частые вопросы: ИИ-администраторы для юридических фирм Канады",
     "Find out how many enquiries your firm loses after hours.": "Узнайте, сколько обращений ваша фирма теряет в нерабочее время.",
     "The free Revenue Leak Map measures missed calls, response time and follow-up gaps, and puts a dollar figure on them. A real operator reviews your brief within 1 business day. Or write to": "Бесплатный Revenue Leak Map измеряет пропущенные звонки, время ответа и пробелы в дожиме и переводит их в доллары. Живой оператор изучит ваше обращение в течение 1 рабочего дня. Или напишите на",
-    "See the legal intake setup": "Посмотреть настройку приёма для юристов"
+    "See the legal intake setup": "Посмотреть настройку приёма для юристов",
+    "The setup steps are in the guide to": "Шаги настройки описаны в руководстве о том,",
+    "how a law firm sets up AI client intake": "как юридической фирме настроить приём обращений через ИИ"
   },
   "blog/answering-service-vs-missed-call-text-back": {
     "Telephone and copper pipe fitting on a service counter": "Телефон и медный фитинг для труб на стойке сервиса",
@@ -313,7 +315,7 @@
     "Old customers belong in the test too. The person calling at closing time may already have a crew booked for the morning and just need to move it. Treated as a new lead, they get a sales message. The intake spec has to say where the desk finds an existing booking and who's allowed to change it, and the answer depends on the system the office really uses.": "В проверку стоит включить и старых клиентов. Человек, который звонит перед закрытием, возможно, уже записал бригаду на утро и хочет только перенести визит. Если принять его за новый лид, он получит продающее сообщение. В описании приёма обращений должно быть сказано, где сотрудник находит существующую запись и кто вправе её менять, а ответ зависит от системы, которой офис пользуется на самом деле.",
     "Work out when an answering service earns its place": "Когда служба дежурных операторов себя оправдывает",
     "A live answering service gives the caller a person during the hours in the contract, and that person can ask a follow-up question while the caller is still on the line. In the flooring case, \"before opening\" might mean 6 a.m. at one shop and 10 at another, and a representative can confirm which while the store manager is standing right there.": "Живая служба ответа даёт звонящему собеседника в часы, указанные в договоре, и этот человек может задать уточняющий вопрос, пока звонящий ещё на линии. В случае с полом «до открытия» может означать 6 утра в одном магазине и 10 в другом, и оператор может уточнить это, пока управляющий магазином стоит рядом.",
-    "What the representative is allowed to promise matters a lot. Taking down a preferred slot is one thing; confirming that a crew will show up is another, and the vendor's script for \"the calendar isn't available to me\" is worth reading. Some callers want email. A fictional enquiry with a job reference and an email address, handed to the service in a trial, shows on the morning sheet whether the address and the contact preference come through the way a dispatcher would read them.": "Очень важно, что оператору разрешено обещать. Записать удобное время одно, подтвердить, что бригада приедет, совсем другое, и сценарий подрядчика на случай «у меня нет доступа к календарю» стоит прочитать. Некоторые звонящие предпочитают электронную почту. Вымышленное обращение с номером заказа и адресом почты, переданное службе на пробном периоде, покажет в утренней сводке, доходят ли адрес и удобный клиенту способ связи в том виде, в каком их прочитал бы диспетчер.",
+    "What the representative is allowed to promise matters a lot. Taking down a preferred slot is one thing; confirming that a crew will show up is another, and the vendor's script for \"the calendar isn't available to me\" is worth reading. Some callers want email. A fictional enquiry with a job reference and an email address, handed to the service in a trial, shows on the morning sheet whether the address and the contact preference come through the way a dispatcher would read them.": "Очень важно, что оператору разрешено обещать. Записать удобное время — одно, подтвердить, что бригада приедет, — совсем другое, и сценарий подрядчика на случай «у меня нет доступа к календарю» стоит прочитать. Некоторые звонящие предпочитают электронную почту. Вымышленное обращение с номером заказа и адресом почты, переданное службе на пробном периоде, покажет в утренней сводке, доходят ли адрес и удобный клиенту способ связи в том виде, в каком их прочитал бы диспетчер.",
     "Billing on long calls is the other thing. A written quote for a routine new lead and a second one for a returning customer who needs ten minutes about an existing visit show how each scenario is charged, which is a fairer basis than an industry average that has nothing to do with your calls.": "Второй вопрос: оплата долгих звонков. Письменное предложение по цене для обычного нового лида и второе для постоянного клиента, которому нужно десять минут поговорить о назначенном визите, покажут, как оплачивается каждый сценарий. Это более честная основа, чем средняя цифра по отрасли, которая не имеет отношения к вашим звонкам.",
     "Test the text-back route on an ordinary phone": "Проверьте ответ по СМС на обычном телефоне",
     "Automatic text-back works when the caller can read a message and answer in writing. For the flooring business, a useful first text asks for the town and whether the call is about an existing quote. A buyer standing in a noisy shop can answer that with two words and never has to find a quiet corner for another call. IXIA's after-hours capture works along these lines: a text or email reply for inquiries outside business hours, with a next-morning priority flag.": "Автоматический ответ по СМС работает, когда звонящий может прочитать сообщение и ответить письменно. Для компании по укладке полов полезное первое сообщение спрашивает город и связан ли звонок с уже выданной сметой. Клиент, который стоит в шумном магазине, ответит двумя словами, и ему не придётся искать тихий угол для нового звонка. Захват обращений в нерабочее время у IXIA устроен примерно так: ответ по СМС или почте на обращения вне рабочих часов с отметкой о приоритете на следующее утро.",
@@ -363,7 +365,7 @@
     "AI intake desk services": "AI-стойка приёма обращений",
     "route enquiries across forms and missed calls, with a human review step. For a written scope,": "заявки из форм и пропущенных звонков направляются нужным людям, и есть шаг проверки человеком. Чтобы получить письменный объём работ,",
     "send the channel and an example handover": "пришлите канал и пример передачи",
-    "with a fictional enquiry your team finds awkward to route and the person who should receive it.": "с вымышленным обращением, которое вашей команде трудно направить, и человеком, который должен его получить."
+    "with a fictional enquiry your team finds awkward to route and the person who should receive it.": "с вымышленным обращением, которое вашей команде трудно направить, и укажите человека, который должен его получить."
   },
   "news": {
     "News": "Новости",
@@ -379,7 +381,7 @@
     "blog": "блоге",
     "Immigration &middot; November 9, 2026": "Иммиграция &middot; 9 ноября 2026",
     "Canada&#x27;s 2027–2029 Immigration Levels Plan and consultant intake": "План иммиграции Канады 2027–2029: приём обращений у консультантов",
-    "IRCC&#x27;s 2027–2029 Immigration Levels Plan keeps PR at 380,000, plus a separate measure for up to 200,000 people in Canada. What changes for RCIC intake.": "План иммиграции IRCC на 2027–2029 годы сохраняет ПМЖ на уровне 380,000 и добавляет отдельную меру для до 200,000 человек, уже находящихся в Канаде. Что меняется для приёма обращений у RCIC.",
+    "IRCC&#x27;s 2027–2029 Immigration Levels Plan keeps PR at 380,000, plus a separate measure for up to 200,000 people in Canada. What changes for RCIC intake.": "План иммиграции IRCC на 2027–2029 годы сохраняет ПМЖ на уровне 380 000 и добавляет отдельную меру, которая охватит до 200 000 человек, уже находящихся в Канаде. Что меняется для приёма обращений у RCIC.",
     "AI transparency &middot; November 9, 2026": "Прозрачность ИИ &middot; 9 ноября 2026",
     "AI disclosure to clients: what Canada&#x27;s privacy commissioner said": "Как предупреждать клиентов об ИИ: позиция комиссара Канады",
     "On October 23, 2026 Canada&#x27;s privacy commissioner&#x27;s office said people should know when an AI chatbot collects their data. What it means for AI intake.": "23 октября 2026 года офис комиссара Канады по защите частной жизни заявил, что люди должны знать, когда их данные собирает ИИ-чат-бот. Что это значит для приёма обращений с ИИ.",
@@ -387,7 +389,7 @@
     "Google Gemini &quot;Call for Me&quot; now calls businesses to ask about hours, prices and bookings. What it does, when Canada gets it, and how to prepare.": "Google Gemini &quot;Call for Me&quot; теперь звонит в компании и спрашивает о часах работы, ценах и записи. Что умеет функция, когда она появится в Канаде и как подготовиться.",
     "Sources behind these notes": "Источники этих заметок",
     "Each note starts from a primary document, names it in the text and ends with steps for the front desk: what to ask on first contact, what goes to staff and what can run on its own. The current notes rely on these documents:": "Каждая заметка начинается с первичного документа, называет его в тексте и заканчивается шагами для администраторов: что спросить при первом контакте, что передать сотрудникам и что может работать само. Нынешние заметки опираются на эти документы:",
-    "IRCC's news release on the 2027 to 2029 Immigration Levels Plan, which keeps permanent resident admissions at 380,000 a year and temporary resident arrivals at 370,000 a year.": "Пресс-релиз IRCC о Плане иммиграции на 2027–2029 годы, который сохраняет приём постоянных жителей на уровне 380,000 в год и прибытие временных жителей на уровне 370,000 в год.",
+    "IRCC's news release on the 2027 to 2029 Immigration Levels Plan, which keeps permanent resident admissions at 380,000 a year and temporary resident arrivals at 370,000 a year.": "Пресс-релиз IRCC о Плане иммиграции на 2027–2029 годы, который сохраняет приём постоянных жителей на уровне 380 000 в год и прибытие временных жителей на уровне 370 000 в год.",
     "The Office of the Privacy Commissioner of Canada's submission to ISED's consultation on AI transparency, dated September 23, 2026 and announced October 23, 2026. It covers cases where an AI system deals directly with a person, such as a chatbot.": "Позиция Офиса комиссара по защите частной жизни Канады, направленная в консультацию ISED о прозрачности ИИ, от 23 сентября 2026 года, объявленная 23 октября 2026 года. Она касается случаев, когда система ИИ напрямую общается с человеком, например чат-бота.",
     "Microsoft's general availability announcement for Contact Center Intelligence of November 18, 2026, with Avaya, Cisco and Five9 among the contact centre platforms it works on top of.": "Объявление Microsoft об общей доступности Contact Center Intelligence от 18 ноября 2026 года; среди платформ контакт-центров, поверх которых он работает, названы Avaya, Cisco и Five9.",
     "Google's help page on Gemini Call for Me and coverage of its early preview from September 24, 2026, open at first to paid Gemini subscribers in the US on Pixel 11 phones.": "Справочная страница Google о Gemini Call for Me и публикации о раннем предварительном доступе с 24 сентября 2026 года: сначала он открыт платным подписчикам Gemini в США на телефонах Pixel 11.",
@@ -417,7 +419,7 @@
     "answer every call or text back within one to two minutes, give a price range and the next slot in one sentence, and publish hours, prices and booking steps as plain text on your site. The same setup serves AI and human callers.": "отвечайте на каждый звонок или присылайте СМС в ответ в течение одной-двух минут, называйте диапазон цен и ближайшее свободное время одной фразой и опубликуйте часы работы, цены и порядок записи простым текстом на сайте. Та же настройка подходит и для ИИ, и для живых звонящих.",
     "Map your missed-call leak — free": "Оцените потери на пропущенных звонках бесплатно",
     "What Google launched on September 24": "Что Google запустил 24 сентября",
-    "\"Call for Me\" is an experimental Gemini feature that calls from the user's own number. According to": "«Call for Me» это экспериментальная функция Gemini, которая звонит с собственного номера пользователя. Согласно",
+    "\"Call for Me\" is an experimental Gemini feature that calls from the user's own number. According to": "«Call for Me» — это экспериментальная функция Gemini, которая звонит с собственного номера пользователя. Согласно",
     "Google's help page": "справке Google",
     ", Gemini can call businesses to:": ", Gemini может звонить в компании, чтобы:",
     "get business hours, product availability, service quotes and other information;": "узнавать часы работы, наличие товаров, стоимость услуг и другие сведения;",
@@ -456,7 +458,7 @@
     "reports back": "отчитывается",
     "Two paths to a booking: a clear answer, or an instant text-back.": "Два пути к записи: чёткий ответ или мгновенное СМС в ответ.",
     "Two consequences for service firms:": "Два следствия для сервисных компаний:",
-    "Unanswered calls and vague answers show up in writing.": "Неотвеченные звонки и размытые ответы остаются на письме.",
+    "Unanswered calls and vague answers show up in writing.": "Неотвеченные звонки и размытые ответы попадают в письменный отчёт.",
     "A voicemail box or \"call us back tomorrow\" gives the assistant nothing to book.": "Голосовая почта или ответ «перезвоните нам завтра» не оставляют ассистенту ничего, куда можно записать клиента.",
     "Sensitive details stay with people.": "Чувствительные данные остаются за людьми.",
     "Gemini will not relay health or card details, so clinics and law firms still need a human step after the booking.": "Gemini не передаёт медицинские данные и данные карт, поэтому клиникам и юридическим фирмам после записи всё равно нужен шаг с участием человека.",
@@ -467,7 +469,7 @@
     "A five-point checklist for your first line": "Чек-лист из пяти пунктов для первой линии",
     "A ready first line answers hours, availability, price and booking in one pass, day or night.": "Готовая первая линия за один раз отвечает про часы работы, свободное время, цену и запись, днём и ночью.",
     "Answer or route every call; send overflow to a second person or an answering layer.": "Отвечайте на каждый звонок или перенаправляйте его; лишние звонки отправляйте второму сотруднику или в службу ответа.",
-    "Text back every missed call within one to two minutes with a booking link.": "На каждый пропущенный звонок отправлять СМС со ссылкой на запись в течение одной-двух минут.",
+    "Text back every missed call within one to two minutes with a booking link.": "На каждый пропущенный звонок отправляйте СМС со ссылкой на запись в течение одной-двух минут.",
     "Give staff one-sentence answers for hours, availability, price range and booking.": "Дайте сотрудникам ответы в одну фразу о часах работы, свободном времени, диапазоне цен и записи.",
     "Publish the same facts as plain text on your site so assistants and AI search can quote them.": "Опубликуйте те же факты простым текстом на сайте, чтобы ассистенты и ИИ-поиск могли их цитировать.",
     "Tag calls that open with an AI disclosure as a separate CRM source.": "Помечайте звонки, которые начинаются с сообщения о том, что звонит ИИ, как отдельный источник в CRM.",
@@ -501,7 +503,7 @@
     "Red maple leaf on case folders on a desk in a bright office": "Красный кленовый лист на папках с делами на столе в светлом офисе",
     "Immigration consultant takes a client&#x27;s passport at the intake meeting": "Иммиграционный консультант принимает паспорт клиента на первой встрече",
     "Immigration consultant answers a client&#x27;s questions across the desk in an office": "Иммиграционный консультант отвечает на вопросы клиента за столом в офисе",
-    "IRCC&#x27;s 2027–2029 Immigration Levels Plan keeps PR at 380,000, plus a separate measure for up to 200,000 people in Canada. What changes for RCIC intake.": "План иммиграции IRCC на 2027–2029 годы сохраняет ПМЖ на уровне 380,000 и добавляет отдельную меру для до 200,000 человек, уже находящихся в Канаде. Что меняется для приёма обращений у RCIC.",
+    "IRCC&#x27;s 2027–2029 Immigration Levels Plan keeps PR at 380,000, plus a separate measure for up to 200,000 people in Canada. What changes for RCIC intake.": "План иммиграции IRCC на 2027–2029 годы сохраняет ПМЖ на уровне 380 000 и добавляет отдельную меру, которая охватит до 200 000 человек, уже находящихся в Канаде. Что меняется для приёма обращений у RCIC.",
     "&rsaquo; Immigration": "&rsaquo; Иммиграция",
     "On November 5, 2026, Immigration, Refugees and Citizenship Canada (IRCC) released the 2027–2029 Immigration Levels Plan. It keeps permanent resident admissions at 380,000 a year and new temporary resident arrivals at 370,000 a year. Alongside the plan, IRCC introduced a time-limited measure that adds admission space in 2027 to help up to 200,000 people already living in Canada move to permanent residence. For RCICs and immigration law practices, the plan changes who will be writing in over the next months and what the first reply has to ask.": "5 ноября 2026 года Министерство иммиграции, беженцев и гражданства Канады (IRCC) опубликовало План уровней иммиграции на 2027–2029 годы. Он сохраняет приём постоянных жителей на уровне 380 000 человек в год, а прибытие новых временных резидентов на уровне 370 000 в год. Вместе с планом IRCC ввело временную меру: в 2027 году добавляются места, чтобы до 200 000 человек, которые уже живут в Канаде, могли получить постоянное резидентство. Для консультантов RCIC и иммиграционных юридических практик план меняет то, кто будет писать им в ближайшие месяцы и о чём нужно спросить в первом ответе.",
     "Published": "Опубликовано",
@@ -570,7 +572,7 @@
     "Start a follow-up sequence for people who are waiting for IRCC details, so they hear from you when the instructions are out.": "Запустите цепочку повторных сообщений для тех, кто ждёт подробностей от IRCC, чтобы они получили от вас весточку, когда выйдут инструкции.",
     "IXIA builds this layer for immigration practices: pathway triage, structured eligibility intake, document collection and long-cycle follow-up. See how it works in": "IXIA строит такой слой для иммиграционных практик: сортировка по иммиграционным программам, структурированный сбор данных для оценки соответствия, сбор документов и дожим на длинном цикле. Как это работает, смотрите на странице",
     "AI intake for immigration consultants": "AI-приём обращений для иммиграционных консультантов",
-    ", or browse the full": "или посмотрите полный",
+    ", or browse the full": " или посмотрите полный",
     "service stack": "набор услуг",
     ". For website enquiries, the self-serve": ". Для обращений с сайта тариф самообслуживания",
     "Starter plan at $99/mo": "Starter за $99/мес",
@@ -608,7 +610,24 @@
     "Related pages:": "Связанные страницы:",
     "Cost guide": "Разбор стоимости",
     "Compliance": "Соответствие закону",
-    "About IXIA Online": "Об IXIA Online"
+    "About IXIA Online": "Об IXIA Online",
+    "100,000": "100 000",
+    "12,000 – 18,000": "12 000 – 18 000",
+    "15,000": "15 000",
+    "220,000 / 150,000": "220 000 / 150 000",
+    "230,000 – 270,000": "230 000 – 270 000",
+    "244,700": "244 700",
+    "352,500 – 422,000": "352 500 – 422 000",
+    "355,000 – 385,000": "355 000 – 385 000",
+    "370,000": "370 000",
+    "380,000": "380 000",
+    "42,000 – 55,000": "42 000 – 55 000",
+    "49,300": "49 300",
+    "61,000 – 75,000": "61 000 – 75 000",
+    "66,000": "66 000",
+    "83,000 – 106,000": "83 000 – 106 000",
+    "87,000 – 123,000": "87 000 – 123 000",
+    "95,000": "95 000"
   },
   "news/ai-chatbot-disclosure-canada-privacy-commissioner": {
     "AI disclosure to clients: what Canada's privacy commissioner said": "Как предупреждать клиентов об ИИ: позиция комиссара Канады",
@@ -690,7 +709,9 @@
     "shows where your intake hands off today.": "покажет, где сейчас ваш приём обращений передаёт дела людям.",
     "See where your intake needs a human hand-off.": "Узнайте, где в вашем приёме обращений нужна передача человеку.",
     "The free Revenue Leak Map reviews your forms, chat, calls and follow-up. An operator replies within 1 business day, or write to": "Бесплатная Карта утечки выручки проверит ваши формы, чат, звонки и дожим. Оператор ответит в течение 1 рабочего дня, или напишите на",
-    "See how we build it": "Посмотрите, как мы это строим"
+    "See how we build it": "Посмотрите, как мы это строим",
+    "The setup steps are in the guide to": "Шаги настройки описаны в руководстве о",
+    "a law firm’s AI intake greeting": "приветствии ИИ-приёма в юридической фирме"
   },
   "pricing": {
     "IXIA pricing: AI intake plans from $99 a month in 2026": "Цены IXIA 2026: ИИ-приём обращений от $99 в месяц",
@@ -745,7 +766,7 @@
     "All messages are written and approved by the firm, and they confirm, ask and wait, while any view on the estate itself is reserved for the lawyer who meets the client.": "Все сообщения пишет и одобряет сама фирма, и они подтверждают получение, задают вопросы и ждут, а любое мнение о самом наследстве остаётся за юристом, который встретится с клиентом.",
     "How are the two plans priced for a firm?": "Сколько стоят два тарифа для фирмы?",
     "At $99 a month the Starter plan serves one firm with the live monitor, the first reply and the follow-up messages, along with the snippet placed on the website. At $299 a month the Pro plan adds higher lead volume and an API key, and its SLA tuning lets a firm with several lawyers set the response targets it wants to hold.": "За $99 в месяц тариф Starter обслуживает одну фирму: живой Intake Monitor, первый ответ и повторные сообщения, плюс фрагмент кода на сайте. За $299 в месяц тариф Pro добавляет больший объём заявок и API-ключ, а настройка SLA позволяет фирме с несколькими юристами задать сроки ответа, которых она хочет держаться.",
-    "Billing is monthly and there is no long contract, while a change of plan or a cancellation is made inside the app. The free Revenue Leak Map is a 10-minute diagnostic that estimates how many inquiries the firm loses to slow replies, and a firm that wants the operator team to build the setup can ask for a done-for-you project priced per scope.": "Оплата помесячная, долгого контракта нет, а сменить тариф или отказаться от него можно в приложении. Бесплатная диагностика «Карта утечки выручки» занимает 10 минут и оценивает, сколько заявок фирма теряет из-за медленных ответов, а если фирма хочет, чтобы настройку сделала команда операторов, она может заказать проект под ключ с ценой по объёму работ.",
+    "Billing is monthly and there is no long contract, while a change of plan or a cancellation is made inside the app. The free Revenue Leak Map is a diagnostic that takes under 5 minutes and estimates how many inquiries the firm loses to slow replies, and a firm that wants the operator team to build the setup can ask for a done-for-you project priced per scope.": "Оплата помесячная, долгого контракта нет, а сменить тариф или отказаться от него можно в приложении. Бесплатная диагностика «Карта утечки выручки» занимает менее 5 минут и оценивает, сколько заявок фирма теряет из-за медленных ответов, а если фирма хочет, чтобы настройку сделала команда операторов, она может заказать проект под ключ с ценой по объёму работ.",
     "A firm that already has a contact form can leave it on the page and send its submissions to the IXIA intake endpoint, so clients see the same form as before.": "Фирма, у которой уже есть контактная форма, может оставить её на странице и направлять заявки из неё на точку приёма обращений IXIA, так что клиенты видят ту же форму, что и раньше.",
     "Frequently asked questions": "Частые вопросы",
     "Will the replies give legal advice?": "Будут ли ответы давать юридические консультации?",
@@ -776,7 +797,7 @@
     "Reception keeps control of the schedule and each conversation with a patient, since IXIA only answers and keeps track of web inquiries that arrive when the desk is busy or closed.": "Расписание и каждый разговор с пациентом остаются за регистратурой, ведь IXIA только отвечает на заявки с сайта, которые приходят, когда стойка занята или закрыта, и следит за ними.",
     "What does IXIA cost a clinic?": "Сколько IXIA стоит клинике?",
     "The Starter plan is priced at $99 a month for one clinic and gives it the monitor, the first reply and the follow-up messages, with the snippet pasted into the website. A clinic on the Pro plan pays $299 a month and receives the same tools with higher lead volume, an API key and SLA tuning, which a group of clinics uses to set its own response targets.": "Тариф Starter стоит $99 в месяц для одной клиники и даёт ей живой Intake Monitor, первый ответ и повторные сообщения, а фрагмент кода вставляется на сайт. Клиника на тарифе Pro платит $299 в месяц и получает те же инструменты с большим объёмом заявок, API-ключом и настройкой SLA, через которую сеть клиник задаёт собственные сроки ответа.",
-    "Billing is monthly with no long contract, and a plan change or cancellation is made inside the app. The free Revenue Leak Map is a 10-minute diagnostic that estimates how many new patient inquiries the clinic loses, and a clinic that wants the IXIA operator team to configure everything can ask for a done-for-you project priced per scope.": "Оплата идёт помесячно без долгого контракта, а сменить или отменить тариф можно в приложении. Бесплатная диагностика «Карта утечки выручки» длится 10 минут и оценивает, сколько заявок от новых пациентов теряет клиника, а если клиника хочет, чтобы всё настроила команда операторов IXIA, она может заказать проект под ключ с ценой по объёму работ.",
+    "Billing is monthly with no long contract, and a plan change or cancellation is made inside the app. The free Revenue Leak Map is a diagnostic that takes under 5 minutes and estimates how many new patient inquiries the clinic loses, and a clinic that wants the IXIA operator team to configure everything can ask for a done-for-you project priced per scope.": "Оплата идёт помесячно без долгого контракта, а сменить или отменить тариф можно в приложении. Бесплатная диагностика «Карта утечки выручки» занимает менее 5 минут и оценивает, сколько заявок от новых пациентов теряет клиника, а если клиника хочет, чтобы всё настроила команда операторов IXIA, она может заказать проект под ключ с ценой по объёму работ.",
     "Which details does the first reply ask for?": "Какие сведения запрашивает первый ответ?",
     "The first reply asks only for what the front desk needs to offer a first visit, such as the type of service and how urgent the request is, along with the best way to reach the person. Health details stay in the clinic’s own systems, so medical history is collected by clinic staff through the clinic’s booking and record tools, and the clinic approves the wording of every question before launch.": "Первый ответ запрашивает только то, что нужно регистратуре, чтобы предложить первый визит: вид услуги, срочность обращения и удобный способ связи. Данные о здоровье остаются в собственных системах клиники, поэтому анамнез собирают сотрудники через её инструменты записи и медицинские карты, а формулировку каждого вопроса клиника одобряет до запуска.",
     "Frequently asked questions": "Частые вопросы",
@@ -837,7 +858,7 @@
     "When the homeowner has not answered, the follow-up sequence sends the messages that the company approved during setup, while pricing the job and arranging the visit stay with the owner.": "Если домовладелец не ответил, цепочка повторных сообщений отправляет тексты, одобренные компанией при настройке, а расчёт цены и договорённость о выезде остаются за владельцем.",
     "How much does IXIA cost a local service business?": "Сколько IXIA стоит местному сервисному бизнесу?",
     "The Starter plan is priced at $99 a month for one business and gives it the monitor, the first reply and the follow-up messages, with the snippet pasted into the website. A business on the Pro plan pays $299 a month for the same tools with higher lead volume, an API key and SLA tuning, which a company with several locations uses to set its own response targets.": "Тариф Starter стоит $99 в месяц для одной компании и даёт ей монитор, первый ответ и повторные сообщения, а фрагмент кода вставляется на сайт. На тарифе Pro компания платит $299 в месяц за те же инструменты с большим объёмом заявок, ключом API и настройкой SLA, с помощью которой компания с несколькими точками задаёт свои сроки ответа.",
-    "Billing is monthly with no long contract, and plan changes are made inside the app. The free Revenue Leak Map takes about 10 minutes and estimates how much work the current intake gives away, and the IXIA operator team can also do the setup as a done-for-you project priced per scope.": "Оплата помесячная, без долгого контракта, а тариф меняется прямо в приложении. Бесплатная Карта утечки выручки занимает около 10 минут и показывает, сколько работы компания теряет при нынешнем приёме обращений, а команда операторов IXIA может сама сделать настройку как проект под ключ с ценой по объёму работ.",
+    "Billing is monthly with no long contract, and plan changes are made inside the app. The free Revenue Leak Map takes under 5 minutes and estimates how much work the current intake gives away, and the IXIA operator team can also do the setup as a done-for-you project priced per scope.": "Оплата помесячная, без долгого контракта, а тариф меняется прямо в приложении. Бесплатная Карта утечки выручки занимает менее 5 минут и показывает, сколько работы компания теряет при нынешнем приёме обращений, а команда операторов IXIA может сама сделать настройку как проект под ключ с ценой по объёму работ.",
     "What does Canadian anti-spam law say about quotes?": "Что канадский закон о спаме говорит о сметах?",
     "Canada’s Anti-Spam Legislation exempts from its consent requirement a message that solely provides a quote or estimate the customer requested, under section 6(6)(a), while the content rules for identifying the sender continue to apply. A follow-up that markets other services needs consent, and the implied consent that comes from an inquiry lasts six months under section 10(10)(e).": "Канадский закон о борьбе со спамом (CASL) по статье 6(6)(a) освобождает от требования согласия сообщение, которое только передаёт смету или оценку, запрошенную клиентом, при этом правила об указании отправителя продолжают действовать. Для повторного сообщения с рекламой других услуг согласие нужно, а подразумеваемое согласие после запроса действует шесть месяцев по статье 10(10)(e).",
     "Frequently asked questions": "Частые вопросы",
@@ -872,7 +893,7 @@
     "A generic chatbot, as its comparison page explains, sends visitors to an FAQ, which suits a software company with thousands of support tickets better than a law firm or a clinic. The DIY automation page describes a form that posts to Zapier and then to ChatGPT, and the answering service page covers the forms and chat messages that never ring a phone.": "Обычный чат-бот, как объясняет его страница сравнения, отправляет посетителей в раздел FAQ, что больше подходит софтверной компании с тысячами обращений в поддержку, чем юридической фирме или клинике. Страница о самодельной автоматизации описывает форму, которая передаёт данные в Zapier, а оттуда в ChatGPT, и страница об услуге приёма звонков посвящена формам и сообщениям в чате, от которых телефон вообще не звонит.",
     "Frequently asked questions": "Частые вопросы",
     "What does the free Revenue Leak Map show?": "Что показывает бесплатная Карта утечки выручки?",
-    "The Revenue Leak Map estimates how many qualified prospects leave the business and at which stage of the funnel. It takes about 10 minutes and costs nothing, and an operator replies to a brief within 1 business day.": "Карта утечки выручки оценивает, сколько квалифицированных потенциальных клиентов уходит от компании и на каком этапе воронки. Она бесплатна и занимает около 10 минут, и оператор отвечает на короткое описание задачи в течение 1 рабочего дня.",
+    "The Revenue Leak Map estimates how many qualified prospects leave the business and at which stage of the funnel. It takes under 5 minutes and costs nothing, and an operator replies to a brief within 1 business day.": "Карта утечки выручки оценивает, сколько квалифицированных потенциальных клиентов уходит от компании и на каком этапе воронки. Она бесплатна и занимает менее 5 минут, и оператор отвечает на короткое описание задачи в течение 1 рабочего дня.",
     "Can a business keep its current website form?": "Можно ли оставить на сайте нынешнюю форму?",
     "The current form can stay on the website, because its submissions can be sent to the IXIA intake endpoint instead of a new form being added.": "Нынешняя форма может остаться на сайте, потому что её заявки можно направлять на точку приёма обращений IXIA вместо того, чтобы добавлять новую форму.",
     "What is the difference between Starter and Pro?": "Чем Starter отличается от Pro?",
@@ -895,12 +916,14 @@
     "About IXIA Online": "Об IXIA Online",
     "Related pages:": "Связанные страницы:",
     "Cost guide": "Разбор стоимости",
-    "Compliance": "Соответствие закону"
+    "Compliance": "Соответствие закону",
+    "Or run it yourself from $99/mo — see Pricing": "Или запустите самостоятельно от $99/мес — см. Цены"
   },
   "blog": {
     "Blog · December 18, 2026": "Блог · 18 декабря 2026",
     "What Canada’s Anti-Spam Legislation asks of an automated reply to a web inquiry: implied consent for six months, three content rules in every message and an unsubscribe that works within 10 business days.": "Что канадский закон о борьбе со спамом требует от автоматического ответа на заявку с сайта: подразумеваемое согласие на шесть месяцев, три правила содержания в каждом письме и отписка, которая срабатывает в течение 10 рабочих дней.",
-    "CASL rules for automated lead follow-up in Canada": "Правила CASL для автоматических писем по заявкам в Канаде"
+    "CASL rules for automated lead follow-up in Canada": "Правила CASL для автоматических писем по заявкам в Канаде",
+    "Legal Sector &middot; Canada": "Юридическая сфера &middot; Канада"
   },
   "pricing/ai-receptionist-cost-canada": {
     "AI receptionist cost in Canada in 2026: $99 to $299 a month": "Цена ИИ-секретаря в Канаде, 2026: $99–$299 в месяц",
@@ -979,7 +1002,9 @@
     "CASL rules for automated lead follow-up": "Правила CASL для автоматических писем по заявкам",
     "Cost guide": "Разбор стоимости",
     "Compliance": "Соответствие закону",
-    "About IXIA Online": "Об IXIA Online"
+    "About IXIA Online": "Об IXIA Online",
+    "The setup steps are in the guide to": "Шаги настройки описаны в руководстве по",
+    "AI intake rules for law firms": "ИИ-приёму обращений для юридических фирм"
   },
   "about": {
     "About IXIA Online: AI intake for service firms": "О компании IXIA Online: ИИ-приём обращений для сферы услуг",
@@ -990,7 +1015,7 @@
     "Which businesses does IXIA Online work with?": "С какими компаниями работает IXIA Online?",
     "Four kinds of business have their own pages on the site: law firms, medical clinics, immigration consultants and local trades. In each of them a call, a consultation or a quote comes before any paid work, and a reply that waits until the next day often reaches a person who has already chosen another provider.": "У четырёх видов бизнеса есть свои страницы на сайте: юридические фирмы, медицинские клиники, иммиграционные консультанты и местные мастера. Везде до любой платной работы идёт звонок, консультация или расчёт стоимости, и ответ, отложенный до следующего дня, часто приходит человеку, который уже выбрал другого исполнителя.",
     "How does a new client begin?": "С чего начинает новый клиент?",
-    "To open an account a firm enters its company name, a work email and a password, which takes under a minute, and the 14-day trial covers the whole platform without a credit card. A brief sent from the audit page is read within one business day, and the scoped audit document that answers it is normally sent one or two business days after that.": "Чтобы открыть аккаунт, компания вводит название, рабочую почту и пароль, на это уходит меньше минуты, а 14-дневный пробный период открывает всю платформу без банковской карты. Бриф, отправленный со страницы аудита, читают в течение одного рабочего дня, а документ аудита с объёмом работ обычно присылают через один-два рабочих дня после этого.",
+    "To open an account a firm enters its company name, a work email and a password, which takes under a minute, and the 14-day trial covers the whole platform without a credit card. A brief sent from the audit page is read within one business day, and the scoped audit document that answers it normally arrives within one to two business days of sending the brief.": "Чтобы открыть аккаунт, компания вводит название, рабочую почту и пароль, на это уходит меньше минуты, а 14-дневный пробный период открывает всю платформу без банковской карты. Бриф, отправленный со страницы аудита, читают в течение одного рабочего дня, а документ аудита с объёмом работ обычно присылают в течение одного-двух рабочих дней после отправки брифа.",
     "Questions about IXIA Online": "Вопросы об IXIA Online",
     "Is IXIA Online related to the Ixia network testing brand?": "Связана ли IXIA Online с брендом Ixia для тестирования сетей?",
     "The two names only look alike, as the Ixia brand belongs to network test equipment while IXIA Online sells intake software and setup work to service firms.": "Названия только похожи: бренд Ixia относится к оборудованию для тестирования сетей, а IXIA Online продаёт компаниям сферы услуг программу приёма обращений и работы по настройке.",
@@ -1011,5 +1036,38 @@
     "Cost guide": "Разбор стоимости",
     "Compliance": "Соответствие закону",
     "About IXIA Online": "Об IXIA Online"
+  },
+  "audit": {
+    "Get my Revenue Leak Map →": "Получить мою Карту утечки выручки →",
+    "What happens cost-wise after the free map?": "Сколько это стоит после бесплатной карты?",
+    "The map itself stays free. After it, you choose the path. Run it yourself on the self-serve platform — a 14-day free trial, then plans from $99 to $299/mo depending on volume and locations. Or have IXIA build and run it for you as a done-for-you engagement.": "Сама карта остаётся бесплатной. Дальше путь выбираете вы: работать самостоятельно на платформе (14 дней бесплатно, затем тарифы от $99 до $299 в месяц в зависимости от объёма и числа локаций) или поручить IXIA сборку и ведение под ключ.",
+    "The map itself stays free. After it, you choose the path. Run it yourself on the self-serve platform — a 14-day free trial, then plans from $99 to $299/mo depending on volume and locations. Or have IXIA build and run it for you as a done-for-you engagement. See full pricing →": "Сама карта остаётся бесплатной. Дальше путь выбираете вы: работать самостоятельно на платформе (14 дней бесплатно, затем тарифы от $99 до $299 в месяц в зависимости от объёма и числа локаций) или поручить IXIA сборку и ведение под ключ. Все цены →",
+    "See full pricing →": "Все цены →"
+  },
+  "blog/speed-to-lead-response-time-for-service-businesses": {
+    "For many businesses this exercise produces an uncomfortable result: response times measured in hours, and some enquiries that received no response at all and were never captured in any system. Once you have the honest number, the priority order for fixes becomes clear: close the longest gaps first, because that is where the highest-value lost leads are sitting.": "У многих компаний это упражнение даёт неприятный результат: время ответа измеряется часами, а часть обращений осталась без ответа и не попала ни в одну систему. Когда честная цифра на руках, порядок исправлений становится ясен: сначала закрывайте самые длинные разрывы, потому что именно там лежат самые ценные потерянные лиды."
+  },
+  "compare": {
+    "AI intake system vs. DIY automation": "AI-система приёма обращений против самодельной автоматизации",
+    "AI intake system vs. answering service": "AI-система приёма обращений против службы ответа на звонки"
+  },
+  "contact": {
+    "Cloudflare hosts this site and receives the form. Resend delivers it as an email to our team inbox. Google Analytics counts that a form was started and sent.": "Cloudflare размещает этот сайт и принимает форму. Resend доставляет её письмом в ящик нашей команды. Google Analytics фиксирует, что форму начали заполнять и отправили."
+  },
+  "": {
+    "5,709": "5 709"
+  },
+  "results": {
+    "5,709": "5 709",
+    "5,500": "5 500"
+  },
+  "compare/ai-intake-vs-generic-chatbot": {
+    "sectors like immigration, legal services, and specialist medical practices": "таким сферам, как иммиграция, юридические услуги и профильные медицинские практики,",
+    "need a different tool than the chatbot SaaS vendors are selling to e-commerce brands.": "нужен иной инструмент, чем тот чат-бот, который SaaS-поставщики продают брендам электронной коммерции.",
+    "legal, immigration, medical, or specialist service businesses": "юридических, иммиграционных, медицинских или профильных сервисных компаний"
+  },
+  "compare/ai-intake-vs-hiring-receptionist": {
+    "law firms, immigration consultants, and medical clinics": "юридических фирм, иммиграционных консультантов и медицинских клиник",
+    ", the cost of a missed after-hours lead is real money. The Revenue Leak Map audit puts a real number on it for your specific business — and it takes under 5 minutes.": " цена упущенного лида, пришедшего в нерабочее время, — это реальные деньги. Аудит Revenue Leak Map выводит реальную цифру для вашего конкретного бизнеса — на это уходит менее 5 минут."
   }
 }

@@ -300,7 +300,9 @@
     "FAQ: AI receptionists for Canadian law firms": "FAQ : réceptionnistes IA pour les cabinets d'avocats canadiens",
     "Find out how many enquiries your firm loses after hours.": "Découvrez combien de demandes votre cabinet perd en dehors des heures d'ouverture.",
     "The free Revenue Leak Map measures missed calls, response time and follow-up gaps, and puts a dollar figure on them. A real operator reviews your brief within 1 business day. Or write to": "La Cartographie des fuites de revenus gratuite mesure les appels manqués, le délai de réponse et les lacunes de relance, et les chiffre en dollars. Un véritable opérateur examine votre brief sous 1 jour ouvrable. Ou écrivez à",
-    "See the legal intake setup": "Voir la configuration d'admission juridique"
+    "See the legal intake setup": "Voir la configuration d'admission juridique",
+    "The setup steps are in the guide to": "La configuration est expliquée dans le guide sur",
+    "how a law firm sets up AI client intake": "la mise en place de l’admission de clients par IA dans un cabinet d’avocats"
   },
   "blog/answering-service-vs-missed-call-text-back": {
     "Telephone and copper pipe fitting on a service counter": "Téléphone et raccord de tuyau en cuivre sur un comptoir de service",
@@ -608,7 +610,24 @@
     "Related pages:": "Pages liées :",
     "Cost guide": "Guide des coûts",
     "Compliance": "Conformité",
-    "About IXIA Online": "À propos d’IXIA Online"
+    "About IXIA Online": "À propos d’IXIA Online",
+    "100,000": "100 000",
+    "12,000 – 18,000": "12 000 – 18 000",
+    "15,000": "15 000",
+    "220,000 / 150,000": "220 000 / 150 000",
+    "230,000 – 270,000": "230 000 – 270 000",
+    "244,700": "244 700",
+    "352,500 – 422,000": "352 500 – 422 000",
+    "355,000 – 385,000": "355 000 – 385 000",
+    "370,000": "370 000",
+    "380,000": "380 000",
+    "42,000 – 55,000": "42 000 – 55 000",
+    "49,300": "49 300",
+    "61,000 – 75,000": "61 000 – 75 000",
+    "66,000": "66 000",
+    "83,000 – 106,000": "83 000 – 106 000",
+    "87,000 – 123,000": "87 000 – 123 000",
+    "95,000": "95 000"
   },
   "news/ai-chatbot-disclosure-canada-privacy-commissioner": {
     "AI disclosure to clients: what Canada's privacy commissioner said": "Informer les clients de l'IA : l'avis du commissaire fédéral",
@@ -690,7 +709,9 @@
     "shows where your intake hands off today.": "gratuite montre où votre accueil passe le relais aujourd'hui.",
     "See where your intake needs a human hand-off.": "Voyez où votre accueil doit passer le relais à un humain.",
     "The free Revenue Leak Map reviews your forms, chat, calls and follow-up. An operator replies within 1 business day, or write to": "La Cartographie des fuites de revenus gratuite examine vos formulaires, votre chat, vos appels et vos relances. Un opérateur répond sous 1 jour ouvrable, ou écrivez à",
-    "See how we build it": "Voir comment nous le construisons"
+    "See how we build it": "Voir comment nous le construisons",
+    "The setup steps are in the guide to": "La configuration est expliquée dans le guide sur",
+    "a law firm’s AI intake greeting": "le message d’accueil de l’admission par IA d’un cabinet d’avocats"
   },
   "pricing": {
     "IXIA pricing: AI intake plans from $99 a month in 2026": "Tarifs IXIA 2026 : admission IA dès 99 $/mois",
@@ -744,7 +765,7 @@
     "All messages are written and approved by the firm, and they confirm, ask and wait, while any view on the estate itself is reserved for the lawyer who meets the client.": "Tous les messages sont rédigés et approuvés par le cabinet ; ils confirment, posent des questions et attendent, tandis que toute opinion sur la succession elle-même revient à l’avocat qui rencontre le client.",
     "How are the two plans priced for a firm?": "Comment les deux forfaits sont-ils tarifés pour un cabinet ?",
     "At $99 a month the Starter plan serves one firm with the live monitor, the first reply and the follow-up messages, along with the snippet placed on the website. At $299 a month the Pro plan adds higher lead volume and an API key, and its SLA tuning lets a firm with several lawyers set the response targets it wants to hold.": "À 99 $ par mois, le forfait Starter dessert un cabinet avec l’Intake Monitor en direct, la première réponse et les messages de relance, ainsi que l’extrait de code placé sur le site Web. À 299 $ par mois, le forfait Pro ajoute un volume de demandes plus élevé et une clé API, et son réglage des SLA permet à un cabinet de plusieurs avocats de fixer les délais de réponse qu’il veut respecter.",
-    "Billing is monthly and there is no long contract, while a change of plan or a cancellation is made inside the app. The free Revenue Leak Map is a 10-minute diagnostic that estimates how many inquiries the firm loses to slow replies, and a firm that wants the operator team to build the setup can ask for a done-for-you project priced per scope.": "La facturation est mensuelle et sans contrat de longue durée, et un changement de forfait ou une résiliation se fait dans l’application. La Cartographie des fuites de revenus, gratuite, est un diagnostic de 10 minutes qui estime combien de demandes le cabinet perd à cause de réponses trop lentes, et un cabinet qui veut confier la configuration à l’équipe d’opérateurs peut demander un projet clés en main tarifé selon sa portée.",
+    "Billing is monthly and there is no long contract, while a change of plan or a cancellation is made inside the app. The free Revenue Leak Map is a diagnostic that takes under 5 minutes and estimates how many inquiries the firm loses to slow replies, and a firm that wants the operator team to build the setup can ask for a done-for-you project priced per scope.": "La facturation est mensuelle et sans contrat de longue durée, et un changement de forfait ou une résiliation se fait dans l’application. La Cartographie des fuites de revenus, gratuite, est un diagnostic de moins de 5 minutes qui estime combien de demandes le cabinet perd à cause de réponses trop lentes, et un cabinet qui veut confier la configuration à l’équipe d’opérateurs peut demander un projet clés en main tarifé selon sa portée.",
     "A firm that already has a contact form can leave it on the page and send its submissions to the IXIA intake endpoint, so clients see the same form as before.": "Un cabinet qui a déjà un formulaire de contact peut le garder sur la page et transmettre ce qu’il reçoit au point de terminaison d’admission d’IXIA, de sorte que les clients voient le même formulaire qu’avant.",
     "Frequently asked questions": "Foire aux questions",
     "Will the replies give legal advice?": "Les réponses donneront-elles des conseils juridiques ?",
@@ -775,7 +796,7 @@
     "Reception keeps control of the schedule and each conversation with a patient, since IXIA only answers and keeps track of web inquiries that arrive when the desk is busy or closed.": "La réception garde la maîtrise de l’horaire et de chaque conversation avec un patient, puisqu’IXIA ne fait que répondre aux demandes Web reçues quand la réception est occupée ou fermée, et en assurer le suivi.",
     "What does IXIA cost a clinic?": "Combien IXIA coûte-t-il à une clinique ?",
     "The Starter plan is priced at $99 a month for one clinic and gives it the monitor, the first reply and the follow-up messages, with the snippet pasted into the website. A clinic on the Pro plan pays $299 a month and receives the same tools with higher lead volume, an API key and SLA tuning, which a group of clinics uses to set its own response targets.": "Le forfait Starter coûte 99 $ par mois pour une clinique et lui donne l’Intake Monitor en direct, la première réponse et les messages de relance, avec l’extrait de code collé dans le site Web. Une clinique abonnée au forfait Pro paie 299 $ par mois et reçoit les mêmes outils avec un volume de demandes plus élevé, une clé API et le réglage des SLA, dont un groupe de cliniques se sert pour fixer ses propres délais de réponse.",
-    "Billing is monthly with no long contract, and a plan change or cancellation is made inside the app. The free Revenue Leak Map is a 10-minute diagnostic that estimates how many new patient inquiries the clinic loses, and a clinic that wants the IXIA operator team to configure everything can ask for a done-for-you project priced per scope.": "La facturation se fait au mois, sans contrat de longue durée, et le changement de forfait comme la résiliation s’effectuent dans l’application. La Cartographie des fuites de revenus, gratuite, est un diagnostic de 10 minutes qui estime combien de demandes de nouveaux patients la clinique perd, et une clinique qui veut confier toute la configuration à l’équipe d’opérateurs d’IXIA peut demander un projet clés en main tarifé selon sa portée.",
+    "Billing is monthly with no long contract, and a plan change or cancellation is made inside the app. The free Revenue Leak Map is a diagnostic that takes under 5 minutes and estimates how many new patient inquiries the clinic loses, and a clinic that wants the IXIA operator team to configure everything can ask for a done-for-you project priced per scope.": "La facturation se fait au mois, sans contrat de longue durée, et le changement de forfait comme la résiliation s’effectuent dans l’application. La Cartographie des fuites de revenus, gratuite, est un diagnostic de moins de 5 minutes qui estime combien de demandes de nouveaux patients la clinique perd, et une clinique qui veut confier toute la configuration à l’équipe d’opérateurs d’IXIA peut demander un projet clés en main tarifé selon sa portée.",
     "Which details does the first reply ask for?": "Quels renseignements la première réponse demande-t-elle ?",
     "The first reply asks only for what the front desk needs to offer a first visit, such as the type of service and how urgent the request is, along with the best way to reach the person. Health details stay in the clinic’s own systems, so medical history is collected by clinic staff through the clinic’s booking and record tools, and the clinic approves the wording of every question before launch.": "La première réponse demande seulement ce dont la réception a besoin pour proposer une première visite, comme le type de service et le degré d’urgence de la demande, ainsi que la meilleure façon de joindre la personne. Les renseignements de santé restent dans les systèmes de la clinique : les antécédents médicaux sont recueillis par le personnel au moyen des outils de prise de rendez-vous et de dossiers de la clinique, et la clinique approuve la formulation de chaque question avant le lancement.",
     "Frequently asked questions": "Foire aux questions",
@@ -836,7 +857,7 @@
     "When the homeowner has not answered, the follow-up sequence sends the messages that the company approved during setup, while pricing the job and arranging the visit stay with the owner.": "Si le particulier n’a pas répondu, la séquence de suivi envoie les messages que l’entreprise a approuvés lors de la configuration, tandis que l’évaluation du prix des travaux et l’organisation de la visite restent entre les mains du propriétaire.",
     "How much does IXIA cost a local service business?": "Combien IXIA coûte-t-il à une entreprise de services locale ?",
     "The Starter plan is priced at $99 a month for one business and gives it the monitor, the first reply and the follow-up messages, with the snippet pasted into the website. A business on the Pro plan pays $299 a month for the same tools with higher lead volume, an API key and SLA tuning, which a company with several locations uses to set its own response targets.": "Le forfait Starter coûte 99 $ US par mois pour une entreprise et lui donne le moniteur, la première réponse et les messages de suivi, avec l’extrait de code collé dans le site. Une entreprise au forfait Pro paie 299 $ US par mois pour les mêmes outils avec un volume de demandes plus élevé, une clé API et le réglage des SLA, dont se sert une entreprise à plusieurs succursales pour fixer ses propres délais de réponse.",
-    "Billing is monthly with no long contract, and plan changes are made inside the app. The free Revenue Leak Map takes about 10 minutes and estimates how much work the current intake gives away, and the IXIA operator team can also do the setup as a done-for-you project priced per scope.": "La facturation est mensuelle, sans contrat à long terme, et les changements de forfait se font dans l’application. La Cartographie des fuites de revenus gratuite prend environ 10 minutes et estime la part de travail que le processus d’admission actuel laisse filer, et l’équipe d’opérateurs d’IXIA peut aussi faire la configuration sous forme de projet clés en main dont le prix dépend de la portée.",
+    "Billing is monthly with no long contract, and plan changes are made inside the app. The free Revenue Leak Map takes under 5 minutes and estimates how much work the current intake gives away, and the IXIA operator team can also do the setup as a done-for-you project priced per scope.": "La facturation est mensuelle, sans contrat à long terme, et les changements de forfait se font dans l’application. La Cartographie des fuites de revenus gratuite prend moins de 5 minutes et estime la part de travail que le processus d’admission actuel laisse filer, et l’équipe d’opérateurs d’IXIA peut aussi faire la configuration sous forme de projet clés en main dont le prix dépend de la portée.",
     "What does Canadian anti-spam law say about quotes?": "Que dit la loi canadienne anti-pourriel sur les soumissions ?",
     "Canada’s Anti-Spam Legislation exempts from its consent requirement a message that solely provides a quote or estimate the customer requested, under section 6(6)(a), while the content rules for identifying the sender continue to apply. A follow-up that markets other services needs consent, and the implied consent that comes from an inquiry lasts six months under section 10(10)(e).": "La Loi canadienne anti-pourriel (LCAP) soustrait à son exigence de consentement un message qui fournit uniquement une soumission ou une estimation demandée par le client, en vertu de l’alinéa 6(6)(a), alors que les règles de contenu sur l’identification de l’expéditeur continuent de s’appliquer. Un suivi qui fait la promotion d’autres services exige un consentement, et le consentement tacite qui découle d’une demande de renseignements dure six mois selon l’alinéa 10(10)(e).",
     "Frequently asked questions": "Questions fréquentes",
@@ -871,7 +892,7 @@
     "A generic chatbot, as its comparison page explains, sends visitors to an FAQ, which suits a software company with thousands of support tickets better than a law firm or a clinic. The DIY automation page describes a form that posts to Zapier and then to ChatGPT, and the answering service page covers the forms and chat messages that never ring a phone.": "Un robot conversationnel générique, comme l’explique sa page de comparaison, renvoie les visiteurs vers une FAQ, ce qui convient mieux à une entreprise de logiciels qui reçoit des milliers de billets de soutien qu’à un cabinet d’avocats ou une clinique. La page sur l’automatisation maison décrit un formulaire qui transmet ses données à Zapier puis à ChatGPT, et la page sur le service de réponse téléphonique traite des formulaires et des messages de clavardage qui ne font jamais sonner un téléphone.",
     "Frequently asked questions": "Questions fréquentes",
     "What does the free Revenue Leak Map show?": "Que montre la Cartographie des fuites de revenus gratuite ?",
-    "The Revenue Leak Map estimates how many qualified prospects leave the business and at which stage of the funnel. It takes about 10 minutes and costs nothing, and an operator replies to a brief within 1 business day.": "La Cartographie des fuites de revenus estime combien de clients potentiels qualifiés quittent l’entreprise et à quelle étape de l’entonnoir. Elle prend environ 10 minutes et ne coûte rien, et un opérateur répond à un court exposé de la situation dans un délai de 1 jour ouvrable.",
+    "The Revenue Leak Map estimates how many qualified prospects leave the business and at which stage of the funnel. It takes under 5 minutes and costs nothing, and an operator replies to a brief within 1 business day.": "La Cartographie des fuites de revenus estime combien de clients potentiels qualifiés quittent l’entreprise et à quelle étape de l’entonnoir. Elle prend moins de 5 minutes et ne coûte rien, et un opérateur répond à un court exposé de la situation dans un délai de 1 jour ouvrable.",
     "Can a business keep its current website form?": "Une entreprise peut-elle garder le formulaire actuel de son site ?",
     "The current form can stay on the website, because its submissions can be sent to the IXIA intake endpoint instead of a new form being added.": "Le formulaire actuel peut rester sur le site, car ses envois peuvent être dirigés vers le point de terminaison d’admission d’IXIA au lieu qu’un nouveau formulaire soit ajouté.",
     "What is the difference between Starter and Pro?": "Quelle est la différence entre Starter et Pro ?",
@@ -977,7 +998,9 @@
     "CASL rules for automated lead follow-up": "Règles de la LCAP pour les relances automatisées",
     "Cost guide": "Guide des coûts",
     "Compliance": "Conformité",
-    "About IXIA Online": "À propos d’IXIA Online"
+    "About IXIA Online": "À propos d’IXIA Online",
+    "The setup steps are in the guide to": "La configuration est expliquée dans le guide sur",
+    "AI intake rules for law firms": "les règles d’admission par IA pour les cabinets d’avocats"
   },
   "about": {
     "About IXIA Online: AI intake for service firms": "À propos d’IXIA Online, admission IA pour entreprises de services",
@@ -988,7 +1011,7 @@
     "Which businesses does IXIA Online work with?": "Avec quelles entreprises IXIA Online travaille-t-elle ?",
     "Four kinds of business have their own pages on the site: law firms, medical clinics, immigration consultants and local trades. In each of them a call, a consultation or a quote comes before any paid work, and a reply that waits until the next day often reaches a person who has already chosen another provider.": "Quatre types d’entreprises ont leurs propres pages sur le site : les cabinets d’avocats, les cliniques médicales, les consultants en immigration et les entreprises de métiers locales. Dans chacun d’eux, un appel, une consultation ou une soumission précède tout travail payé, et une réponse qui attend au lendemain atteint souvent une personne qui a déjà choisi un autre fournisseur.",
     "How does a new client begin?": "Comment un nouveau client commence-t-il ?",
-    "To open an account a firm enters its company name, a work email and a password, which takes under a minute, and the 14-day trial covers the whole platform without a credit card. A brief sent from the audit page is read within one business day, and the scoped audit document that answers it is normally sent one or two business days after that.": "Pour ouvrir un compte, une entreprise saisit le nom de sa société, une adresse courriel professionnelle et un mot de passe, ce qui prend moins d’une minute, et l’essai de 14 jours donne accès à toute la plateforme sans carte de crédit. Un mandat envoyé depuis la page d’audit est lu dans un délai d’un jour ouvrable, et le document d’audit ciblé qui y répond est normalement envoyé un ou deux jours ouvrables plus tard.",
+    "To open an account a firm enters its company name, a work email and a password, which takes under a minute, and the 14-day trial covers the whole platform without a credit card. A brief sent from the audit page is read within one business day, and the scoped audit document that answers it normally arrives within one to two business days of sending the brief.": "Pour ouvrir un compte, une entreprise saisit le nom de sa société, une adresse courriel professionnelle et un mot de passe, ce qui prend moins d’une minute, et l’essai de 14 jours donne accès à toute la plateforme sans carte de crédit. Un mandat envoyé depuis la page d’audit est lu dans un délai d’un jour ouvrable, et le document d’audit ciblé qui y répond arrive normalement dans un délai d’un à deux jours ouvrables après l’envoi du mandat.",
     "Questions about IXIA Online": "Questions sur IXIA Online",
     "Is IXIA Online related to the Ixia network testing brand?": "IXIA Online est-elle liée à la marque de tests de réseau Ixia ?",
     "The two names only look alike, as the Ixia brand belongs to network test equipment while IXIA Online sells intake software and setup work to service firms.": "Les deux noms se ressemblent, sans plus : la marque Ixia désigne de l’équipement de test de réseau, alors qu’IXIA Online vend un logiciel d’admission des demandes et des services de mise en place aux entreprises de services.",
@@ -1009,5 +1032,22 @@
     "Cost guide": "Guide des coûts",
     "Compliance": "Conformité",
     "About IXIA Online": "À propos d’IXIA Online"
+  },
+  "audit": {
+    "The map itself stays free. After it, you choose the path. Run it yourself on the self-serve platform — a 14-day free trial, then plans from $99 to $299/mo depending on volume and locations. Or have IXIA build and run it for you as a done-for-you engagement.": "La cartographie elle-même reste gratuite. Ensuite, vous choisissez : utiliser vous-même la plateforme (14 jours d’essai gratuit, puis des forfaits de 99 $ à 299 $ par mois selon le volume et le nombre d’établissements) ou confier à IXIA la mise en place et l’exploitation clés en main.",
+    "The map itself stays free. After it, you choose the path. Run it yourself on the self-serve platform — a 14-day free trial, then plans from $99 to $299/mo depending on volume and locations. Or have IXIA build and run it for you as a done-for-you engagement. See full pricing →": "La cartographie elle-même reste gratuite. Ensuite, vous choisissez : utiliser vous-même la plateforme (14 jours d’essai gratuit, puis des forfaits de 99 $ à 299 $ par mois selon le volume et le nombre d’établissements) ou confier à IXIA la mise en place et l’exploitation clés en main. Voir tous les tarifs →"
+  },
+  "blog/speed-to-lead-response-time-for-service-businesses": {
+    "For many businesses this exercise produces an uncomfortable result: response times measured in hours, and some enquiries that received no response at all and were never captured in any system. Once you have the honest number, the priority order for fixes becomes clear: close the longest gaps first, because that is where the highest-value lost leads are sitting.": "Pour beaucoup d'entreprises, cet exercice donne un résultat inconfortable : des délais de réponse qui se comptent en heures, et des demandes restées sans réponse, jamais saisies dans aucun système. Une fois le chiffre honnête en main, l'ordre des correctifs devient clair : fermez d'abord les écarts les plus longs, car c'est là que se trouvent les prospects perdus de plus grande valeur."
+  },
+  "contact": {
+    "Cloudflare hosts this site and receives the form. Resend delivers it as an email to our team inbox. Google Analytics counts that a form was started and sent.": "Cloudflare héberge ce site et reçoit le formulaire. Resend le transmet par courriel à la boîte de notre équipe. Google Analytics comptabilise le début et l’envoi d’un formulaire."
+  },
+  "": {
+    "5,709": "5 709"
+  },
+  "results": {
+    "5,709": "5 709",
+    "5,500": "5 500"
   }
 }
