@@ -225,7 +225,7 @@ function withByline(html, loc, page = "") {
   const PREF = { en: "Add IXIA Online to your preferred sources on Google", fr: "Ajouter IXIA Online à vos sources préférées sur Google", ru: "Добавить IXIA Online в предпочтительные источники Google" };
   // the immigration plan note is inside the 18.12 measurement until 19.01.2027
   const pref = String(page).startsWith("news/") && !String(page).includes("immigration-levels-plan")
-    ? `<p class="byline" style="font-size:0.875rem; margin-top:4px;"><a href="https://www.google.com/preferences/source?q=ixia.online" rel="noopener">${PREF[String(lang).slice(0, 2)] || PREF.en}</a></p>` : "";
+    ? `<p class="byline" style="font-size:0.875rem; margin-top:4px;"><a class="inline-link" href="https://www.google.com/preferences/source?q=ixia.online" rel="noopener">${PREF[String(lang).slice(0, 2)] || PREF.en}</a></p>` : "";
   if (isArticle && !/"dateModified"/.test(html))
     html = html.replace(/("datePublished":\s*"[^"]+")/, `$1, "dateModified": "${iso}"`);
   const i = html.indexOf("</h1>");
