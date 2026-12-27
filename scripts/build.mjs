@@ -149,8 +149,58 @@ write404();
 writeRobots();
 writeSitemap();
 finishAssets();
+applyCsp(dist);
 
 console.log(`Built IXIA Online (en/fr/ru) into ${dist}`);
+
+// CSP 27.12: strict script policy for every page, sent as a response header from dist/_headers.
+// Hashes are computed from the built pages, so an edited inline snippet never gets blocked.
+// Trusted Types: the first script in <head> registers the 'default' policy, which lets the existing
+// DOM writes (ours, GA4, Clarity) pass through; script sources stay limited by script-src.
+// The ixp-fresh link block is added at the Cloudflare edge (Worker indexos-push): plain HTML with
+// style attributes, so style-src is deliberately left unrestricted.
+// CSP_MODE=report sends Content-Security-Policy-Report-Only (for a closed preview copy).
+// Rollback: remove the applyCsp(dist) call and redeploy.
+function applyCsp(dir) {
+  const TT = "<script>if(window.trustedTypes&&trustedTypes.createPolicy){try{trustedTypes.createPolicy('default',{createHTML:function(s){return s},createScript:function(s){return s},createScriptURL:function(s){return s}})}catch(e){}}</script>";
+  const hashes = new Set();
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const abs = path.join(d, e.name);
+      if (e.isDirectory()) { walk(abs); continue; }
+      if (!e.name.endsWith(".html")) continue;
+      let html = fs.readFileSync(abs, "utf8");
+      if (/<meta charset[^>]*>/i.test(html)) html = html.replace(/<meta charset[^>]*>/i, (m) => `${m}\n    ${TT}`);
+      else html = html.replace(/<head[^>]*>/i, (m) => `${m}${TT}`);
+      if (!html.includes(TT) && /<script/i.test(html)) throw new Error(`CSP: no <head> for Trusted Types in ${abs}`);
+      for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+        const attrs = m[1] || "";
+        if (/\ssrc=/i.test(attrs) || /type="application\/ld\+json"/i.test(attrs)) continue;
+        hashes.add(`'sha256-${crypto.createHash("sha256").update(m[2]).digest("base64")}'`);
+      }
+      fs.writeFileSync(abs, html);
+    }
+  };
+  walk(dir);
+  const policy = [
+    "upgrade-insecure-requests",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'self'",
+    "form-action 'self'",
+    ["script-src 'self'", ...[...hashes].sort(), "https://www.googletagmanager.com", "https://static.cloudflareinsights.com", "https://www.clarity.ms", "https://scripts.clarity.ms"].join(" "),
+    "require-trusted-types-for 'script'",
+  ].join("; ");
+  const name = process.env.CSP_MODE === "report" ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
+  const line = `  ${name}: ${policy}`;
+  // Cloudflare Pages drops _headers lines over 2000 characters
+  if (line.length > 2000) throw new Error(`CSP header line is ${line.length} chars (limit 2000)`);
+  const file = path.join(dir, "_headers");
+  const headers = fs.readFileSync(file, "utf8");
+  if (!/^\/\*$/m.test(headers)) throw new Error("CSP: no /* block in _headers");
+  fs.writeFileSync(file, headers.replace(/^\/\*$/m, () => `/*\n${line}`));
+  console.log(`CSP: ${hashes.size} inline script hashes, header line ${line.length} chars`);
+}
 
 // own100 05.12: an article names its author in the JSON-LD (Organization "IXIA Online"); the page now shows
 // the same author under the H1, in the page language. Pages without Article/BlogPosting/NewsArticle are untouched.
@@ -172,10 +222,14 @@ function withByline(html, loc, page = "") {
   const fmt = new Date(day + "T12:00:00Z").toLocaleDateString({ en: "en-CA", fr: "fr-CA", ru: "ru-RU" }[String(lang).slice(0, 2)] || "en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
   const when = `${UPD[String(lang).slice(0, 2)] || UPD.en} <time datetime="${day}">${fmt}</time>`;
   const line = `<p class="byline" style="font-size:0.875rem; color:var(--text-muted); margin-top:8px;">${word} <span class="author">${name}</span> · ${when}</p>`;
+  const PREF = { en: "Add IXIA Online to your preferred sources on Google", fr: "Ajouter IXIA Online à vos sources préférées sur Google", ru: "Добавить IXIA Online в предпочтительные источники Google" };
+  // the immigration plan note is inside the 18.12 measurement until 19.01.2027
+  const pref = String(page).startsWith("news/") && !String(page).includes("immigration-levels-plan")
+    ? `<p class="byline" style="font-size:0.875rem; margin-top:4px;"><a href="https://www.google.com/preferences/source?q=ixia.online" rel="noopener">${PREF[String(lang).slice(0, 2)] || PREF.en}</a></p>` : "";
   if (isArticle && !/"dateModified"/.test(html))
     html = html.replace(/("datePublished":\s*"[^"]+")/, `$1, "dateModified": "${iso}"`);
   const i = html.indexOf("</h1>");
-  return html.slice(0, i + 5) + line + html.slice(i + 5);
+  return html.slice(0, i + 5) + line + pref + html.slice(i + 5);
 }
 
 // ── RENDER ────────────────────────────────────────────────
@@ -400,20 +454,20 @@ function pagePhotoMap() { return {
     ru: "Помощница юриста в пальто уходит из приёмной небольшой фирмы в сумерках, а на телефоне стойки загорается звонок, на который никто не ответит" },
   "sectors": { name: "dental-front-desk-two-lines-patients-waiting", w: 1612, h: 906, pos: "40% 25%",
     en: "Dental clinic receptionist answering one phone line while a second blinks and patients wait at the front desk",
-    fr: "Réceptionniste d’une clinique dentaire au téléphone pendant qu’une deuxième ligne clignote et que des patients attendent à l’accueil",
+    fr: "Réceptionniste dentaire au téléphone, une deuxième ligne clignote et des patients attendent à l’accueil",
     ru: "Администратор стоматологии отвечает на звонок, вторая линия мигает, у стойки ждут пациенты" },
   "compare": { name: "answering-service-operator-near-midnight", w: 1672, h: 940, pos: "72% 38%",
     en: "Answering-service operator with a headset taking a call near midnight on a mostly empty call floor",
-    fr: "Opératrice d’un service de réponse téléphonique, casque sur la tête, qui prend un appel vers minuit dans une salle presque vide",
+    fr: "Opératrice d’un service de réponse, casque sur la tête, prend un appel vers minuit dans une salle presque vide",
     ru: "Оператор службы приёма звонков в гарнитуре принимает звонок около полуночи в почти пустом зале" },
   "compare/ai-intake-vs-generic-chatbot": { name: "man-types-question-in-car-outside-office", w: 1672, h: 940, pos: "35% 22%",
     en: "Man in a parked car at night typing a long question on his phone, an envelope of documents on the seat beside him",
-    fr: "Un homme dans sa voiture garée, la nuit, tape une longue question sur son téléphone, une enveloppe de documents sur le siège à côté",
+    fr: "La nuit, dans sa voiture, un homme tape une longue question sur son téléphone, des documents à côté de lui",
     ru: "Мужчина ночью в машине набирает на телефоне длинный вопрос, рядом на сиденье конверт с документами" },
   "compare/ai-intake-vs-crm-alone": { name: "sales-manager-sorts-unfollowed-lead-cards", w: 1672, h: 940, pos: "55% 30%",
     en: "Sales manager sorting printed lead cards into piles, most without a follow-up mark, while a colleague takes a call",
-    fr: "Un directeur commercial trie des fiches de prospects imprimées, la plupart sans relance notée, pendant qu’un collègue est au téléphone",
-    ru: "Руководитель продаж раскладывает распечатанные карточки заявок по стопкам, на большинстве нет отметки о повторном звонке, коллега говорит по телефону" },
+    fr: "Un directeur commercial trie des fiches de prospects, la plupart sans relance, un collègue est au téléphone",
+    ru: "Руководитель продаж раскладывает карточки заявок: на большинстве нет отметки о звонке, коллега на телефоне" },
 }; }
 function heroKey(page) {
   const p = page || "";
