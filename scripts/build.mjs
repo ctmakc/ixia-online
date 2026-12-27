@@ -377,6 +377,12 @@ function localiseBreadcrumbs(html, loc) {
 
 // all100 05.12: news articles were linked only from /news/; each one now lists the other news at the end.
 // tail 07.12: FR/RU copies list the other news with translated titles at their FR/RU addresses.
+function HELD_TITLES() { return {
+  "Amazon Connect now detects voicemail on staff callbacks": "Amazon Connect now detects voicemail on calls staff return by hand",
+  "Amazon Connect retrace les réponses de l’agent de clavardage": "Amazon Connect permet de retracer les réponses de l’agent de clavardage",
+  "Amazon Connect détecte la messagerie vocale lors des rappels": "Amazon Connect détecte maintenant la messagerie vocale lors des rappels",
+  "Amazon Connect lit maintenant les courriels et pièces jointes": "Amazon Connect lit désormais les courriels et pièces jointes des clients",
+}; }
 function moreNews(html, page, loc = LOCALES[0]) {
   if (!String(page).startsWith("news/") || html.indexOf("</main>") < 0) return html;
   const items = htmlPages.filter((p) => p.startsWith("news/") && p !== page).map((p) => {
@@ -385,6 +391,8 @@ function moreNews(html, page, loc = LOCALES[0]) {
     const h1 = (fs.readFileSync(src, "utf8").match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "";
     let t = h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
     if (loc.dir && t) t = transFor(loc.code, p).d[t] || t;
+    // the immigration plan note is inside the 18.12 measurement: its links keep the earlier wording until 19.01.2027
+    if (String(page).includes("immigration-levels-plan")) t = HELD_TITLES()[t] || t;
     return t ? `<li><a href="${localePath(enOnlyPages.has(p) ? LOCALES[0] : loc, p)}">${t}</a></li>` : "";
   }).join("");
   if (!items) return html;
