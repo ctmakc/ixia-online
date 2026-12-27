@@ -378,6 +378,7 @@ function localiseBreadcrumbs(html, loc) {
 // all100 05.12: news articles were linked only from /news/; each one now lists the other news at the end.
 // tail 07.12: FR/RU copies list the other news with translated titles at their FR/RU addresses.
 function HELD_TITLES() { return {
+  "Divulgation de l’IA aux clients : l’avis du commissaire fédéral": "Informer les clients de l'IA : l'avis du commissaire fédéral",
   "Amazon Connect now detects voicemail on staff callbacks": "Amazon Connect now detects voicemail on calls staff return by hand",
   "Amazon Connect retrace les réponses de l’agent de clavardage": "Amazon Connect permet de retracer les réponses de l’agent de clavardage",
   "Amazon Connect détecte la messagerie vocale lors des rappels": "Amazon Connect détecte maintenant la messagerie vocale lors des rappels",
