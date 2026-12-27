@@ -739,8 +739,9 @@ function copyDir(from, to) {
 // so /_headers can cache them for a year; lead forms declare method="post" (site.js sends them
 // by fetch, a GET fallback would build crawlable ?_honey=… URLs); home pages carry WebSite markup.
 function finishAssets() {
-  const esb = [process.env.ESBUILD_BIN, "/fast/projects/ai-kids-academy/node_modules/.bin/esbuild"].find((p) => p && fs.existsSync(p));
+  const esb = [process.env.ESBUILD_BIN, "/fast/projects/ai-academy-ru/node_modules/.bin/esbuild", "/fast/projects/finmozg/node_modules/.bin/esbuild"].find((p) => p && fs.existsSync(p));
   const own = ["assets/site.js", "assets/site.css", "assets/hero-1112/sticky.js", "assets/hero-1112/hero.css"];
+  if (!esb) console.warn("esbuild not found: site.css goes out with comments and spaces, set ESBUILD_BIN");
   const ver = {};
   for (const rel of own) {
     const abs = path.join(dist, rel);
